@@ -1,4 +1,4 @@
-CHECK 1 PASS: 10/10 manifest SHA-256 and size checks (compressed + uncompressed)
+CHECK 1 PASS: 17/17 manifest SHA-256 and size checks (compressed + uncompressed)
 CHECK 2 PASS: problem.json.gz and solve.cpp.gz validated
 CHECK 3 PASS: 8/8 shards, 16/16 seeds, 1824 finite diagnostic samples, summary cross-checks ok
 
@@ -35,4 +35,25 @@ Log-log OLS fits vs S:
   d_i=0.012 jmax   ~ S^+0.6005 (R^2=0.9335)
   d_i=0.012 mr_49  ~ S^+0.1501 (R^2=0.4520)
 
-ALL CHECKS PASSED (PC-010633 partial Hall-MHD survey)
+ALL CHECKS PASSED (PC-010633 original 8 shards)
+
+Upstream numerical dissipation & effective Pm audit (320x640, c_f=1.080123, D_rho=2.0e-4):
+  S= 1000 nu=5.00e-04 rus=0.15: Pm_nom=0.50 Pm_eff=0.75 d_rus/eta0=0.25x d_bz/eta0=0.06x
+  S= 2000 nu=5.00e-04 rus=0.15: Pm_nom=1.00 Pm_eff=1.51 d_rus/eta0=0.51x d_bz/eta0=0.13x
+  S= 4000 nu=5.00e-04 rus=0.15: Pm_nom=2.00 Pm_eff=3.01 d_rus/eta0=1.01x d_bz/eta0=0.25x
+  S= 8000 nu=5.00e-04 rus=0.15: Pm_nom=4.00 Pm_eff=6.03 d_rus/eta0=2.03x d_bz/eta0=0.51x
+  S= 8000 nu=1.25e-04 rus=0.15: Pm_nom=1.00 Pm_eff=3.03 d_rus/eta0=2.03x d_bz/eta0=0.51x
+  S=16000 nu=5.00e-04 rus=0.05: Pm_nom=8.00 Pm_eff=9.35 d_rus/eta0=1.35x d_bz/eta0=0.34x
+  S=16000 nu=6.25e-05 rus=0.15: Pm_nom=1.00 Pm_eff=5.05 d_rus/eta0=4.05x d_bz/eta0=1.01x
+
+Extended runs (320x640, seed=31710001; ok=False indicates explicit-Hall NaN/Inf abort at eta_H=0 after plasmoid onset):
+  ext_S8000_di008_Pm4_v02_r015.json.gz    ok=True  t= 9.00 r_f=0.005806 r_49=0.009564 MR_pk=0.05438 MR_49=0.02055 Jm=123.9 NX=1 NO=2 t_on=7.04
+  ext_S8000_di012_Pm1_v02_r015.json.gz    ok=True  t= 9.00 r_f=0.009299 r_49=0.015038 MR_pk=0.08176 MR_49=0.03455 Jm=131.2 NX=2 NO=2 t_on=5.60
+  ext_S16000_di008_Pm8_v04_r015.json.gz   ok=True  t= 9.00 r_f=0.013952 r_49=0.023004 MR_pk=0.21635 MR_49=0.08223 Jm=228.3 NX=1 NO=4 t_on=3.28
+  ext_S16000_di012_Pm8_v02_r005.json.gz   ok=False t= 6.80 r_f=0.006948 r_49=0.013465 MR_pk=0.05550 MR_49=0.03224 Jm=158.7 NX=6 NO=8 t_on=4.16
+  ext_S16000_di012_Pm1_v02_r015.json.gz   ok=False t= 7.28 r_f=0.009615 r_49=0.015845 MR_pk=0.12769 MR_49=0.05483 Jm=364.6 NX=3 NO=5 t_on=2.80
+  ext_S16000_di012_Pm1_v04_r005.json.gz   ok=False t= 3.28 r_f=0.003118 r_49=nan MR_pk=0.01896 MR_49=nan Jm=120.8 NX=0 NO=2 t_on=3.12
+
+CHECK 4 PASS: S=8000 (seed 31710001) r_full: di=0.004 (0.004656) < di=0.008 (0.005806) < di=0.012/Pm4 (0.008137) < di=0.012/Pm1 (0.009299)
+  resolved-only Hall ratio di=0.012/0.008 = 1.4014x; Pm=1 vs Pm=4 at di=0.012 = 1.1428x
+ALL CHECKS PASSED (PC-010633 partial Hall-MHD survey + 6 extended runs)

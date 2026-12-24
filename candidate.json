@@ -52,6 +52,20 @@
     "2.5D Hall-MHD only: no 3D oblique plasmoid modes, no electron kinetic/pressure-tensor physics, no super-Dreicer transition.",
     "Antiparallel geometry only (B_g = 0), fixed viscosity nu = 5e-4, fixed inflow drive v_drive = 0.02, zero anomalous and hyper-resistivity.",
     "Only two Hall lengths (d_i = 0.004 and 0.012) and four moderate Lundquist numbers (S <= 8000), with d_i = 0.004 marginally resolved (1.28 cells/d_i).",
-    "Recorded energy drift (E_tot - E_tot_0)/E_tot_0 does not subtract boundary Poynting/advective fluxes; driven inflow causes E_B to increase (delta_E_B < 0)."
-  ]
+    "Recorded energy drift (E_tot - E_tot_0)/E_tot_0 does not subtract boundary Poynting/advective fluxes; driven inflow causes E_B to increase (delta_E_B < 0).",
+    "Explicit-Hall runs at d_i=0.012, S=16000 with eta_H=0 form multiple islands (N_O=2..8) before hitting NaN/Inf abort at t=3.34-7.30; 480x960 convergence and full-horizon S=16k-32k Pm=1 runs remain incomplete."
+  ],
+  "extended_runs": {
+    "n_new_runs": 6,
+    "seed": 31710001,
+    "S8000_di008_Pm4_v02_rfull": 0.005806,
+    "S8000_di012_Pm1_v02_rfull": 0.009299,
+    "S8000_resolved_di_ratio_012_over_008": 1.4015,
+    "S8000_pm1_over_pm4_rfull_ratio": 1.1428,
+    "S16000_di008_Pm8_v04_ok": true,
+    "S16000_di008_Pm8_v04_max_NO": 4,
+    "S16000_di008_Pm8_v04_MR_peak": 0.21635,
+    "S16000_di012_multi_island_aborts": 3,
+    "grid_480x960_status": "queued_pending"
+  }
 }

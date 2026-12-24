@@ -23,3 +23,4 @@ All four cited references were verified via web search before inclusion:
 - `./verify.sh` (pure Python 3 standard library) verified byte-identical across 2 consecutive runs; SHA-256 recorded during packaging.
 - Fail-closed tamper tests exercised temporarily (corrupted manifest digest, perturbed JSON sample value) and reverted cleanly.
 - Privacy/leak scan run across repository text files and decompressed `data/*.gz` archives.
+- Added exact upstream `d_rus`, `d_bz`, and `Pm_eff = (ν + d_rus) / η₀` audit, parameterized `data/solve_mhd_ext.cpp.gz`, and 6 extended `320×640` runs (`ext_*.json.gz`, 17 manifest artifacts total): resolved `d_i=0.008` at `S=8000`, `Pm=1.0` at `S=8000`, completed `S=16000, d_i=0.008, v=0.04` (`ok=true, N_O=4, M_R_pk=0.21635`), and 3 `S=16000, d_i=0.012` multi-plasmoid runs (`N_O=2..8`) that aborted with explicit-Hall NaN/Inf (`eta_H=0`) at `t=3.34–7.30`. `480×960` convergence runs remain queued.

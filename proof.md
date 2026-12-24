@@ -92,7 +92,43 @@ Notice the modest $R^2$ for flux-transfer rates vs. $S$ ($0.71$–$0.86$): the c
 
 Every run reports negative `delta_E_B = E_B(0) - E_B(9)` (between `-0.085` and `-0.475`) and positive `drift_end = (E_tot(9) - E_tot(0)) / E_tot(0)` (between `+0.123` and `+0.453`). This is a direct consequence of continuous Poynting-flux injection `S_in` by the converging inflow boundary condition $v_{\mathrm{drive}} = 0.02$ at $x = \pm L_x/2$, which is not subtracted from the solver's `drift` diagnostic. For example, in task 0 seed `31710001`, `S_in` rises from `0` at `t = 0` to `0.0934` at `t = 9`, while `E_B` grows from `0.9501` to `1.0354`. Similarly, `P_B_peak` occurs at `t = 0.080` in all 16 runs during initial resistive diffusion of the Harris sheet before inflow ramps up (`M_R(0) = eta0 * J_max(0)`).
 
-## 7. Limitations and Relation to the Open Problem
+## 7. Numerical Dissipation Audit, Effective `Pm`, and Extended Checks (`S = 8000, 16000`; `d_i = 0.008, 0.012`; `Pm = 1`)
+
+### 7.1 Upstream Numerical Dissipation & Effective Magnetic Prandtl Number (`solve.cpp` L447–494)
+
+In the upstream inflow (`ρ₀ = 1.0`, `B₀ = 1.0`, `β₀ = 0.2`, `γ = 5/3`, `c_f = √(7/6) = 1.080123`), `solve.cpp` adds explicit Rusanov diffusion `d_rus = rusanov · 0.5 · w_s · dx` to `(ρ, m_x, m_y, m_z, u)` and `d_bz = 0.25 · d_rus` to `B_z` (with no Rusanov term on `ψ`). Thus the effective momentum diffusivity is `ν_eff = ν + d_rus` and the effective upstream magnetic Prandtl number is `Pm_eff = (ν + d_rus) / η₀`:
+
+| `S` | `ν` | `rusanov` | `Pm_nom = ν/η₀` | `Pm_eff = (ν+d_rus)/η₀` | `d_rus / η₀` | `d_bz / η₀` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1000 | `5.00e-4` | `0.15` | 0.50 | **0.75** | 0.25× | 0.06× |
+| 2000 | `5.00e-4` | `0.15` | 1.00 | **1.51** | 0.51× | 0.13× |
+| 4000 | `5.00e-4` | `0.15` | 2.00 | **3.01** | 1.01× | 0.25× |
+| 8000 | `5.00e-4` | `0.15` | 4.00 | **6.03** | 2.03× | 0.51× |
+| 8000 | `1.25e-4` | `0.15` | 1.00 | **3.03** | 2.03× | 0.51× |
+| 16000 | `5.00e-4` | `0.05` | 8.00 | **9.35** | 1.35× | 0.34× |
+| 16000 | `6.25e-5` | `0.15` | 1.00 | **5.05** | 4.05× | 1.01× |
+
+### 7.2 Extended Runs (`320×640`, seed `31710001`, via `data/solve_mhd_ext.cpp.gz`)
+
+Six targeted extension runs (`data/ext_*.json.gz`, verified in `verify.py`) test: (i) intermediate well-resolved `d_i = 0.008` (`2.56` cells/`d_i`), (ii) `Pm_nom = 1.0` at `S = 8000`, and (iii) the plasmoid-unstable regime `S = 16000 > S_c ~ 10^4`:
+
+| Run (`seed = 31710001`) | `d_i` (cells/`d_i`) | `Pm_nom` | `v_drive` | `rus` | `ok` | `t_last` | `r_full` | `r_49` | `M_R_pk` | `M_R_49` | `J_max` | `N_X, N_O` | `t_on` |
+|---|---:|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|:---:|---:|
+| `results_3.json.gz` (orig., `S=8k`) | `0.004` (`1.28`) | 4 | 0.02 | 0.15 | true | 9.00 | 0.004656 | 0.007601 | 0.04476 | 0.01419 | 119.5 | `0, 0` | none |
+| `ext_S8000_di008_Pm4_v02_r015` | `0.008` (`2.56`) | 4 | 0.02 | 0.15 | true | 9.00 | 0.005806 | 0.009564 | 0.05438 | 0.02055 | 123.9 | `1, 2` | 7.04 |
+| `results_7.json.gz` (orig., `S=8k`) | `0.012` (`3.84`) | 4 | 0.02 | 0.15 | true | 9.00 | 0.008137 | 0.013656 | 0.05841 | 0.02750 | 131.9 | `1, 3` | 6.08 |
+| `ext_S8000_di012_Pm1_v02_r015` | `0.012` (`3.84`) | **1** | 0.02 | 0.15 | true | 9.00 | **0.009299** | **0.015038** | **0.08176** | **0.03455** | 131.2 | `2, 2` | 5.60 |
+| `ext_S16000_di008_Pm8_v04_r015` | `0.008` (`2.56`) | 8 | 0.04 | 0.15 | true | 9.00 | **0.013952** | **0.023004** | **0.21635** | **0.08223** | 228.3 | **`1, 4`** | 3.28 |
+| `ext_S16000_di012_Pm8_v02_r005` | `0.012` (`3.84`) | 8 | 0.02 | 0.05 | **false** | 6.80 | 0.006948 | 0.013465 | 0.05550 | 0.03224 | 158.7 | **`6, 8`** | 4.16 |
+| `ext_S16000_di012_Pm1_v02_r015` | `0.012` (`3.84`) | **1** | 0.02 | 0.15 | **false** | 7.28 | 0.009615 | 0.015845 | **0.12769** | 0.05483 | 364.6 | **`3, 5`** | 2.80 |
+| `ext_S16000_di012_Pm1_v04_r005` | `0.012` (`3.84`) | **1** | 0.04 | 0.05 | **false** | 3.28 | 0.003118 | — | 0.01896 | — | 120.8 | `0, 2` | 3.12 |
+
+**Key findings from the extensions:**
+1. **Hall enhancement persists between well-resolved `d_i` values:** At `S = 8000, Pm_nom = 4, v = 0.02`, `r_full` increases monotonically from `d_i = 0.004` (`0.004656`) to `d_i = 0.008` (`0.005806`, `2.56` cells/`d_i`, `N_X = 1, N_O = 2`) to `d_i = 0.012` (`0.008137`, `3.84` cells/`d_i`), giving a **`1.4015×`** ratio purely between resolved runs (`d_i = 0.012 / 0.008`).
+2. **`Pm` sensitivity at `S = 8000, d_i = 0.012`:** Lowering `ν` from `5e-4` (`Pm_nom = 4, Pm_eff = 6.03`) to `1.25e-4` (`Pm_nom = 1, Pm_eff = 3.03`) raises `r_full` by **+14.3%** (`0.008137 → 0.009299`), `M_R_pk` by **+40.0%** (`0.05841 → 0.08176`), and `M_R_49` by **+25.6%** (`0.02750 → 0.03455`), while advancing onset from `t = 6.08` to `5.60` (`N_X = 2, N_O = 2`).
+3. **Multiple-plasmoid instability at `S = 16000` and explicit-Hall stability limit:** At `d_i = 0.008, v = 0.04, rus = 0.15`, the run completes cleanly (`ok = true, t = 9.00`) in a fast multi-plasmoid state (`N_X = 1, N_O = 4, M_R_pk = 0.21635, r_full = 0.013952`). All three `d_i = 0.012, S = 16000` runs enter an active multi-X-/O-line state (`N_O = 2..8`, up to `N_X = 6, N_O = 8` at `v = 0.02, rus = 0.05`) before aborting with a NaN/Inf check failure (`solve_mhd_ext.cpp:697`) due to unregularized explicit-Hall dispersive steepening at `η_H = 0`. Thus full-horizon (`t = 9.0`) `S = 16000–32000`, `Pm = 1`, `480×960` scaling requires electron hyper-resistivity (`η_H > 0`) and/or higher grid resolution (queued runs not yet complete).
+
+## 8. Limitations and Relation to the Open Problem
 
 1. **Dimensionality and physics closure:** 2.5D Hall-MHD omits 3D oblique plasmoid modes, flux-rope kinking, electron pressure-tensor anisotropy, and kinetic runaway/super-Dreicer transition (Stanier et al. 2019; Huang & Bhattacharjee 2024).
 2. **Resolution:** At `d_i = 0.004`, the grid spacing $\Delta x = 0.003125$ gives only `1.28` cells per $d_i$ (marginally resolved), whereas `d_i = 0.012` gives `3.84` cells per $d_i$. Grid-refinement studies are needed before interpreting the `S=8000` plateau at `d_i = 0.004` as purely physical.

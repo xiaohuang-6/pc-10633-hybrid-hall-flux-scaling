@@ -61,8 +61,8 @@ def main() -> None:
     if manifest.get("problem_id") != "PC-010633":
         fail("unexpected problem_id in manifest")
     artifacts = manifest.get("artifacts", [])
-    if len(artifacts) != 10:
-        fail(f"expected 10 artifacts in manifest, found {len(artifacts)}")
+    if len(artifacts) != 17:
+        fail(f"expected 17 artifacts in manifest, found {len(artifacts)}")
 
     # 1. Verify compressed & uncompressed SHA-256 checksums for every artifact.
     decompressed = {}
@@ -86,7 +86,7 @@ def main() -> None:
             fail(f"uncompressed sha256 mismatch for {fname}")
         decompressed[fname] = raw
 
-    print("CHECK 1 PASS: 10/10 manifest SHA-256 and size checks (compressed + uncompressed)")
+    print("CHECK 1 PASS: 17/17 manifest SHA-256 and size checks (compressed + uncompressed)")
 
     # 2. Validate problem metadata and solver source presence.
     prob = json.loads(decompressed["problem.json.gz"].decode("utf-8"))
@@ -241,7 +241,71 @@ def main() -> None:
             a, _, r2 = ols_fit_r2(xs, ys)
             print(f"  d_i={di:.3f} {metric:6s} ~ S^{a:+.4f} (R^2={r2:.4f})")
 
-    print("\nALL CHECKS PASSED (PC-010633 partial Hall-MHD survey)")
+    print("\nALL CHECKS PASSED (PC-010633 original 8 shards)")
+
+    # 6. Audit exact upstream numerical dissipation & effective Pm across original and extended runs
+    cf_up = math.sqrt((5.0 / 3.0) * 0.1 + 1.0)
+    print(f"\nUpstream numerical dissipation & effective Pm audit (320x640, c_f={cf_up:.6f}, D_rho=2.0e-4):")
+    for S_g, nu_g, rus_g in [(1000, 5e-4, 0.15), (2000, 5e-4, 0.15), (4000, 5e-4, 0.15), (8000, 5e-4, 0.15), (8000, 1.25e-4, 0.15), (16000, 5e-4, 0.05), (16000, 6.25e-5, 0.15)]:
+        eta_g = 1.0 / S_g
+        d_rus = rus_g * 0.5 * cf_up / 320.0
+        d_bz = 0.25 * d_rus
+        print(f"  S={S_g:5d} nu={nu_g:.2e} rus={rus_g:.2f}: Pm_nom={nu_g/eta_g:.2f} Pm_eff={(nu_g+d_rus)/eta_g:.2f} d_rus/eta0={d_rus/eta_g:.2f}x d_bz/eta0={d_bz/eta_g:.2f}x")
+
+    # 7. Validate all 6 extended high-S / resolved-d_i / Pm=1 runs (seed 31710001)
+    ext_specs = [
+        ("ext_S8000_di008_Pm4_v02_r015.json.gz",  8000,  0.008, 5.0e-4,   0.02, 0.15, True,  1, 2),
+        ("ext_S8000_di012_Pm1_v02_r015.json.gz",  8000,  0.012, 1.25e-4,  0.02, 0.15, True,  2, 2),
+        ("ext_S16000_di008_Pm8_v04_r015.json.gz", 16000, 0.008, 5.0e-4,   0.04, 0.15, True,  1, 4),
+        ("ext_S16000_di012_Pm8_v02_r005.json.gz", 16000, 0.012, 5.0e-4,   0.02, 0.05, False, 6, 8),
+        ("ext_S16000_di012_Pm1_v02_r015.json.gz", 16000, 0.012, 6.25e-5,  0.02, 0.15, False, 3, 5),
+        ("ext_S16000_di012_Pm1_v04_r005.json.gz", 16000, 0.012, 6.25e-5,  0.04, 0.05, False, 0, 2),
+    ]
+    print("\nExtended runs (320x640, seed=31710001; ok=False indicates explicit-Hall NaN/Inf abort at eta_H=0 after plasmoid onset):")
+    ext_rf = {}
+    for fn, exp_s, exp_di, exp_nu, exp_v, exp_r, exp_ok, exp_nx, exp_no in ext_specs:
+        d = json.loads(decompressed[fn].decode("utf-8"))
+        pr = d["params"]
+        if abs(pr["S"] - exp_s) > 1e-6 or abs(pr["d_i"] - exp_di) > 1e-12 or abs(pr["nu"] - exp_nu) > 1e-12:
+            fail(f"{fn}: param mismatch")
+        if abs(pr["v_drive"] - exp_v) > 1e-12 or abs(pr["rusanov"] - exp_r) > 1e-12:
+            fail(f"{fn}: v_drive/rusanov mismatch")
+        s = d["seeds"][0]
+        if bool(s["converged_ok"]) != exp_ok:
+            fail(f"{fn}: converged_ok mismatch")
+        ser = s["series"]
+        for pt in ser:
+            if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in pt.values()):
+                fail(f"{fn}: non-finite diagnostic sample at t={pt.get('t')}")
+        nx_m = max(x["N_X"] for x in ser)
+        no_m = max(x["N_O"] for x in ser)
+        if nx_m != exp_nx or no_m != exp_no:
+            fail(f"{fn}: extrema mismatch got ({nx_m},{no_m}) != ({exp_nx},{exp_no})")
+        t_end = ser[-1]["t"]
+        rf = (ser[-1]["Phi_rec"] - ser[0]["Phi_rec"]) / (t_end - ser[0]["t"])
+        r49 = ols_slope([x["t"] for x in ser if x["t"] >= 4.0], [x["Phi_rec"] for x in ser if x["t"] >= 4.0]) if t_end >= 5.0 else float("nan")
+        mr49_pts = [x["M_R"] for x in ser if x["t"] >= 4.0]
+        mr49 = sum(mr49_pts) / len(mr49_pts) if mr49_pts else float("nan")
+        nz = [x["t"] for x in ser if x["N_X"] > 0 or x["N_O"] > 0]
+        ext_rf[fn] = rf
+        print(
+            f"  {fn:39s} ok={str(exp_ok):5s} t={t_end:5.2f} r_f={rf:.6f} r_49={r49:.6f} "
+            f"MR_pk={s['M_R_peak']:.5f} MR_49={mr49:.5f} Jm={s['J_max_overall']:5.1f} "
+            f"NX={nx_m} NO={no_m} t_on={nz[0]:.2f}"
+        )
+
+    # Confirm monotonic d_i ladder at S=8000, Pm=4, v=0.02, seed 31710001: 0.004 < 0.008 < 0.012
+    r3_s0 = json.loads(decompressed["results_3.json.gz"].decode("utf-8"))["seeds"][0]["series"]
+    r7_s0 = json.loads(decompressed["results_7.json.gz"].decode("utf-8"))["seeds"][0]["series"]
+    rf_004 = (r3_s0[-1]["Phi_rec"] - r3_s0[0]["Phi_rec"]) / (r3_s0[-1]["t"] - r3_s0[0]["t"])
+    rf_012 = (r7_s0[-1]["Phi_rec"] - r7_s0[0]["Phi_rec"]) / (r7_s0[-1]["t"] - r7_s0[0]["t"])
+    rf_008 = ext_rf["ext_S8000_di008_Pm4_v02_r015.json.gz"]
+    rf_pm1 = ext_rf["ext_S8000_di012_Pm1_v02_r015.json.gz"]
+    if not (rf_004 < rf_008 < rf_012 < rf_pm1):
+        fail(f"Unexpected S=8000 ordering: {rf_004}, {rf_008}, {rf_012}, {rf_pm1}")
+    print(f"\nCHECK 4 PASS: S=8000 (seed 31710001) r_full: di=0.004 ({rf_004:.6f}) < di=0.008 ({rf_008:.6f}) < di=0.012/Pm4 ({rf_012:.6f}) < di=0.012/Pm1 ({rf_pm1:.6f})")
+    print(f"  resolved-only Hall ratio di=0.012/0.008 = {rf_012/rf_008:.4f}x; Pm=1 vs Pm=4 at di=0.012 = {rf_pm1/rf_012:.4f}x")
+    print("ALL CHECKS PASSED (PC-010633 partial Hall-MHD survey + 6 extended runs)")
 
 
 if __name__ == "__main__":

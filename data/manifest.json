@@ -138,6 +138,62 @@
       "compressed_bytes": 9784,
       "compressed_sha256": "59beefec5f732c2100ec7701beb2094a674b047a35c9f432aa67466cdc457da9",
       "note": "Comment-sanitized C++17/OpenMP solver source (removed 2 compute-facility names in comments; zero code/numerics changes)"
+    },
+    {
+      "file": "ext_S8000_di008_Pm4_v02_r015.json.gz",
+      "compressed_bytes": 9936,
+      "compressed_sha256": "5222d3ccfe72a083f04eb99ba09ac41293088bcc48c3de8f07864be65278fee4",
+      "uncompressed_bytes": 33188,
+      "uncompressed_sha256": "cd2dcfbc4494ab292a9fe486373128a7ef54bc4b1eab462235f1c748d79e25b9",
+      "note": "S=8000, d_i=0.008 (2.56 cells/di), nu=5e-4 (Pm=4), v=0.02, rus=0.15, ok=true"
+    },
+    {
+      "file": "ext_S8000_di012_Pm1_v02_r015.json.gz",
+      "compressed_bytes": 9961,
+      "compressed_sha256": "8aef19962a7c1922e0a7a45d9df386632adeb8e1f6eeb0082d9b3a6f516ba860",
+      "uncompressed_bytes": 33132,
+      "uncompressed_sha256": "83c9927b6d4ec56f902a2caa0b62540c1e1ff6a9708ef2d13514992285ef2d15",
+      "note": "S=8000, d_i=0.012 (3.84 cells/di), nu=1.25e-4 (Pm=1), v=0.02, rus=0.15, ok=true"
+    },
+    {
+      "file": "ext_S16000_di008_Pm8_v04_r015.json.gz",
+      "compressed_bytes": 10145,
+      "compressed_sha256": "c6c169d592fb02eac8ad2607d1f6b5081e47537142d2fd5c76aff79b1e0ec8e6",
+      "uncompressed_bytes": 32876,
+      "uncompressed_sha256": "eaea2b3bbb41ba015b1f1f941272476323cb0bd115f036ccfc53362faaa1b8fb",
+      "note": "S=16000, d_i=0.008 (2.56 cells/di), nu=5e-4 (Pm=8), v=0.04, rus=0.15, ok=true"
+    },
+    {
+      "file": "ext_S16000_di012_Pm8_v02_r005.json.gz",
+      "compressed_bytes": 7802,
+      "compressed_sha256": "65af9508e1d69c0280529f377b1777da8004c6d8c543061bff4a954bf179621b",
+      "uncompressed_bytes": 25505,
+      "uncompressed_sha256": "8ccbdb0e5e4a7b87ddf83f42fae6721d0e182106c792e9270f7a44f221884ffc",
+      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=5e-4 (Pm=8), v=0.02, rus=0.05, NaN at t=6.853 after N_X=6, N_O=8"
+    },
+    {
+      "file": "ext_S16000_di012_Pm1_v02_r015.json.gz",
+      "compressed_bytes": 8313,
+      "compressed_sha256": "9a8f64b082689fed76a86d6772c48f0beb8c9e18ba55dff26d7d41be3b80e38d",
+      "uncompressed_bytes": 27117,
+      "uncompressed_sha256": "d5e785bf1842dfdf9773fce8f90d579d1d3dd8b6fde76aff166395a74e762f3c",
+      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=6.25e-5 (Pm=1), v=0.02, rus=0.15, NaN at t=7.301 after N_X=3, N_O=5"
+    },
+    {
+      "file": "ext_S16000_di012_Pm1_v04_r005.json.gz",
+      "compressed_bytes": 4257,
+      "compressed_sha256": "b3328cf4ddafc1500e67172e8bc87272dbbd317beb681af852308cc15d51160b",
+      "uncompressed_bytes": 13201,
+      "uncompressed_sha256": "d07bf5800d4957aac467d2a33b926b48d2fb457d0429526d8578de18b623bf4b",
+      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=6.25e-5 (Pm=1), v=0.04, rus=0.05, NaN at t=3.338 after N_O=2"
+    },
+    {
+      "file": "solve_mhd_ext.cpp.gz",
+      "compressed_bytes": 10062,
+      "compressed_sha256": "8e9ac03328f4ddbe7d17be44adf98b9f2a852b891883ac089cdd838888c99d58",
+      "uncompressed_bytes": 38772,
+      "uncompressed_sha256": "3c8aa832fd60c809e1c9fb899998a33dd535f1b67adc56da1a83c5e1f4be1893",
+      "note": "Parameterized wrapper around solve.cpp adding --custom --rusanov --nu --v-drive --D-rho and logging Pm, d_rus_up, d_bz_up."
     }
   ]
 }
