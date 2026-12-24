@@ -1,0 +1,143 @@
+{
+  "problem_id": "PC-010633",
+  "problem_no": 10633,
+  "slug": "pc-10633-hybrid-hall-flux-scaling",
+  "schema_version": 1,
+  "compression": "gzip (mtime=0, level=9)",
+  "total_shards": 8,
+  "seeds_per_shard": 2,
+  "total_runs": 16,
+  "samples_per_seed": 114,
+  "horizon_t_end": 9.0,
+  "diag_dt": 0.08,
+  "grid": [
+    320,
+    640
+  ],
+  "domain": {
+    "Lx": 1.0,
+    "Ly": 2.0
+  },
+  "artifacts": [
+    {
+      "file": "problem.json.gz",
+      "uncompressed_bytes": 3589,
+      "uncompressed_sha256": "650e0a5fa7c42499992ed22126d46a90af3a43539824d2a23a8cd3d5492f0480",
+      "compressed_bytes": 1458,
+      "compressed_sha256": "a1d9d12195b80a374fad058f4a683c9583c4d67ecb3764c5275c34deaa3a4b43",
+      "note": "Lossless gzip of original problem.json"
+    },
+    {
+      "file": "results_0.json.gz",
+      "uncompressed_bytes": 65329,
+      "uncompressed_sha256": "60c00d94a69c7eae2fb0050024fa12e1f5ddeb6cd67dafbad28db31201db4d40",
+      "compressed_bytes": 18367,
+      "compressed_sha256": "f22b17cdef8d4d744ab2dda306b898a3b93893872ecaccb348b4d4f3b9091520",
+      "task_id": 0,
+      "S": 1000,
+      "d_i": 0.004,
+      "L_over_di": 250,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_0.json"
+    },
+    {
+      "file": "results_1.json.gz",
+      "uncompressed_bytes": 65279,
+      "uncompressed_sha256": "3c05984dff25c0c02ba91c9c4994b270292f991f575d90a783f709938475aca2",
+      "compressed_bytes": 18458,
+      "compressed_sha256": "cb54ad202106c6ee077449494960feb69864599a694b6eb793653bff7ddd1066",
+      "task_id": 1,
+      "S": 2000,
+      "d_i": 0.004,
+      "L_over_di": 250,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_1.json"
+    },
+    {
+      "file": "results_2.json.gz",
+      "uncompressed_bytes": 65285,
+      "uncompressed_sha256": "5edaf3dcabadf5b9cd2617b66152cf77f705ea6dd87d9f92cd6735c048cf3b10",
+      "compressed_bytes": 18573,
+      "compressed_sha256": "f31d1e3268651ac465495e3945457a133441ccf03ddb6fffdf9c95242cdb23a8",
+      "task_id": 2,
+      "S": 4000,
+      "d_i": 0.004,
+      "L_over_di": 250,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_2.json"
+    },
+    {
+      "file": "results_3.json.gz",
+      "uncompressed_bytes": 65344,
+      "uncompressed_sha256": "f625436e8915611da45204a83817eea3d46e58dfe28d34f22ad31a19f008fe9f",
+      "compressed_bytes": 18532,
+      "compressed_sha256": "d8fedf626a9e2372978af32ef3820ab57b9f45c3dad7435795b0774f63115a72",
+      "task_id": 3,
+      "S": 8000,
+      "d_i": 0.004,
+      "L_over_di": 250,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_3.json"
+    },
+    {
+      "file": "results_4.json.gz",
+      "uncompressed_bytes": 65353,
+      "uncompressed_sha256": "287bda9065a9bcc67fb157adb2653beb07072fd5a0431a8f74d3ff315ceb872f",
+      "compressed_bytes": 18398,
+      "compressed_sha256": "a447dd7d1ba769f67a0c24c82a4d8d2c166d163732f8e318ff5f8ebd316d25da",
+      "task_id": 4,
+      "S": 1000,
+      "d_i": 0.012,
+      "L_over_di": 83.33333333,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_4.json"
+    },
+    {
+      "file": "results_5.json.gz",
+      "uncompressed_bytes": 65285,
+      "uncompressed_sha256": "312e6ff94a3f0c42bb3c6fca7956409ad88e496c278a595da5cbe75e97dea61a",
+      "compressed_bytes": 18524,
+      "compressed_sha256": "6081c57b9f05fde9d6915b44e3b4e968356a23cafb2d9f0eb810ac8b38628f55",
+      "task_id": 5,
+      "S": 2000,
+      "d_i": 0.012,
+      "L_over_di": 83.33333333,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_5.json"
+    },
+    {
+      "file": "results_6.json.gz",
+      "uncompressed_bytes": 65319,
+      "uncompressed_sha256": "c92f4ebbca2ce99187b8cb6dfac49b986e45ca8cc1d49c33aa9fee3d9522a7e7",
+      "compressed_bytes": 18728,
+      "compressed_sha256": "035eb2314b10ad4df4a9fa88582d42260df317449afa08f62a4174b7e798ad76",
+      "task_id": 6,
+      "S": 4000,
+      "d_i": 0.012,
+      "L_over_di": 83.33333333,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_6.json"
+    },
+    {
+      "file": "results_7.json.gz",
+      "uncompressed_bytes": 65309,
+      "uncompressed_sha256": "ee3c5ad805ef78a53bfc147be845a667b87553c803aa77f0572467c75c94e3c0",
+      "compressed_bytes": 18693,
+      "compressed_sha256": "76c25e30e8bbe638e8f5bef978994fdf7ac24374f403f5ce19465d024660e60a",
+      "task_id": 7,
+      "S": 8000,
+      "d_i": 0.012,
+      "L_over_di": 83.33333333,
+      "n_seeds": 2,
+      "note": "Lossless gzip of shard results_7.json"
+    },
+    {
+      "file": "solve.cpp.gz",
+      "uncompressed_bytes": 37393,
+      "uncompressed_sha256": "c6fe30ab47b9c08f3dde9bd10c0cce404e64b0c594b3063f9fb6f669dbc0a349",
+      "compressed_bytes": 9784,
+      "compressed_sha256": "59beefec5f732c2100ec7701beb2094a674b047a35c9f432aa67466cdc457da9",
+      "note": "Comment-sanitized C++17/OpenMP solver source (removed 2 compute-facility names in comments; zero code/numerics changes)"
+    }
+  ]
+}

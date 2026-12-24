@@ -1,0 +1,57 @@
+{
+  "problem_id": "PC-010633",
+  "problem_no": 10633,
+  "title": "Scaling of flux transfer in hybrid multiple-X-line reconnection",
+  "slug": "pc-10633-hybrid-hall-flux-scaling",
+  "status": "partial_result",
+  "model": "2.5D compressible resistive + Hall-MHD, antiparallel (B_g = 0), driven planar Harris sheet",
+  "grid": {
+    "nx": 320,
+    "ny": 640,
+    "Lx": 1.0,
+    "Ly": 2.0,
+    "dx": 0.003125,
+    "dy": 0.003125
+  },
+  "physics_parameters": {
+    "B0": 1.0,
+    "rho0": 1.0,
+    "rhoc": 0.5,
+    "w0": 0.025,
+    "beta0": 0.2,
+    "bg": 0.0,
+    "gamma": 1.6666666666666667,
+    "nu": 0.0005,
+    "v_drive": 0.02,
+    "eta_anom": 0.0,
+    "eta_H": 0.0,
+    "S_values": [1000, 2000, 4000, 8000],
+    "d_i_values": [0.004, 0.012],
+    "Lx_over_d_i_values": [250.0, 83.33333333],
+    "Ly_over_d_i_values": [500.0, 166.66666667]
+  },
+  "run_summary": {
+    "total_shards": 8,
+    "seeds_per_shard": 2,
+    "total_runs": 16,
+    "all_converged_ok": true,
+    "all_reached_t_end": true,
+    "t_end": 9.0,
+    "diag_dt": 0.08,
+    "samples_per_seed": 114,
+    "cells_per_di_0004": 1.28,
+    "cells_per_di_0012": 3.84
+  },
+  "key_claims": [
+    "In a 2.5D antiparallel driven Harris sheet over S = 1/eta0 in {1000, 2000, 4000, 8000} and d_i in {0.004, 0.012} (16/16 runs reaching t_end = 9.0), increasing Hall length from d_i = 0.004 (Lx/d_i = 250) to d_i = 0.012 (Lx/d_i = 83.33) monotonically raises the global flux transfer rate r_full = (Phi_rec(9) - Phi_rec(0))/9 at every S: ratio = 1.2135 (S=1000), 1.2529 (S=2000), 1.2871 (S=4000), 1.7051 (S=8000).",
+    "At d_i = 0.004 (marginally resolved at 1.28 cells/d_i), r_full rises from 0.000975 (S=1000) to 0.004751 (S=4000) and plateaus at 0.004678 (S=8000); at d_i = 0.012 (3.84 cells/d_i), r_full rises monotonically from 0.001183 (S=1000) to 0.007977 (S=8000).",
+    "Peak local reconnection electric field M_R_peak = max|E_z|/(B0 V_A) substantially overstates global net flux transfer: r_full / M_R_peak lies in [0.0243, 0.2236] across all 8 parameter pairs, and the late-time mean ratio r_49 / M_R_49 (t in [4, 9]) lies in [0.0718, 0.6129].",
+    "Using the solver's centerline extrema threshold 0.002 B0 w0 = 5e-5, N_X = N_O = 0 throughout all 7 lower-(S, d_i) pairs (tasks 0-6); supra-threshold extrema appear only at S = 8000, d_i = 0.012 (task 7: seed 31710001 max N_X=1, max N_O=3; seed 31710098 max N_X=0, max N_O=1). No asymptotic active-site count law is established."
+  ],
+  "scope_limitations": [
+    "2.5D Hall-MHD only: no 3D oblique plasmoid modes, no electron kinetic/pressure-tensor physics, no super-Dreicer transition.",
+    "Antiparallel geometry only (B_g = 0), fixed viscosity nu = 5e-4, fixed inflow drive v_drive = 0.02, zero anomalous and hyper-resistivity.",
+    "Only two Hall lengths (d_i = 0.004 and 0.012) and four moderate Lundquist numbers (S <= 8000), with d_i = 0.004 marginally resolved (1.28 cells/d_i).",
+    "Recorded energy drift (E_tot - E_tot_0)/E_tot_0 does not subtract boundary Poynting/advective fluxes; driven inflow causes E_B to increase (delta_E_B < 0)."
+  ]
+}
