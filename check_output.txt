@@ -1,59 +1,70 @@
-CHECK 1 PASS: 17/17 manifest SHA-256 and size checks (compressed + uncompressed)
-CHECK 2 PASS: problem.json.gz and solve.cpp.gz validated
-CHECK 3 PASS: 8/8 shards, 16/16 seeds, 1824 finite diagnostic samples, summary cross-checks ok
+CHECK 1 PASS: 40/40 manifest SHA-256 and size checks (compressed + uncompressed)
+CHECK 2 PASS: problem.json.gz, solve.cpp.gz, and solve_mhd_diag.cpp.gz validated
+CHECK 3 PASS: 8/8 original shards, 16/16 seeds, 1824 finite samples
 
-Seed-averaged summary:
-S    | di    | r_full   | r_49     | r_69     | r_max   | MR_pk   | MR_49   | r_f/MRp | r49/MR49 | Phi_end | J_max  | nX  | nO  | drift_end
-1000 | 0.004 | 0.000975 | 0.001271 | 0.001448 | 0.00234 | 0.04009 | 0.01769 | 0.0243  | 0.0718   | 0.00929 |  40.09 | 0.0 | 0.0 | 0.1233
-2000 | 0.004 | 0.003471 | 0.005385 | 0.007439 | 0.01275 | 0.02087 | 0.01522 | 0.1663  | 0.3538   | 0.03176 |  40.66 | 0.0 | 0.0 | 0.3104
-4000 | 0.004 | 0.004751 | 0.007849 | 0.010670 | 0.01464 | 0.02124 | 0.01399 | 0.2236  | 0.5609   | 0.04327 |  72.78 | 0.0 | 0.0 | 0.4008
-8000 | 0.004 | 0.004678 | 0.007654 | 0.009950 | 0.01437 | 0.03125 | 0.01351 | 0.1497  | 0.5665   | 0.04262 | 116.41 | 0.0 | 0.0 | 0.4502
-1000 | 0.012 | 0.001183 | 0.001601 | 0.001890 | 0.00324 | 0.04009 | 0.01778 | 0.0295  | 0.0900   | 0.01117 |  40.09 | 0.0 | 0.0 | 0.1292
-2000 | 0.012 | 0.004349 | 0.006867 | 0.009541 | 0.01545 | 0.02318 | 0.01625 | 0.1876  | 0.4226   | 0.03966 |  43.56 | 0.0 | 0.0 | 0.3163
-4000 | 0.012 | 0.006115 | 0.010183 | 0.013376 | 0.01821 | 0.02927 | 0.01661 | 0.2089  | 0.6129   | 0.05555 |  82.84 | 0.0 | 0.0 | 0.3944
-8000 | 0.012 | 0.007977 | 0.013294 | 0.015975 | 0.02146 | 0.04756 | 0.02497 | 0.1677  | 0.5324   | 0.07231 | 129.60 | 0.5 | 2.0 | 0.4525
+Original seed-averaged summary (320x640, v_drive=0.02, rus=0.15, nu=5e-4; legacy 2-cell N_X/N_O shown for audit):
+S    | di    | r_full   | r_49     | r_69     | r_89     | MR_pk   | MR_49   | Phi_end | J_max  | leg_nX | leg_nO | drift_end
+1000 | 0.004 | 0.000975 | 0.001271 | 0.001448 | 0.001889 | 0.04009 | 0.01769 | 0.00929 |  40.09 | 0.0    | 0.0    | 0.1233
+2000 | 0.004 | 0.003471 | 0.005385 | 0.007439 | 0.010833 | 0.02087 | 0.01522 | 0.03176 |  40.66 | 0.0    | 0.0    | 0.3104
+4000 | 0.004 | 0.004751 | 0.007849 | 0.010670 | 0.013586 | 0.02124 | 0.01399 | 0.04327 |  72.78 | 0.0    | 0.0    | 0.4008
+8000 | 0.004 | 0.004678 | 0.007654 | 0.009950 | 0.013366 | 0.03125 | 0.01351 | 0.04262 | 116.41 | 0.0    | 0.0    | 0.4502
+1000 | 0.012 | 0.001183 | 0.001601 | 0.001890 | 0.002593 | 0.04009 | 0.01778 | 0.01117 |  40.09 | 0.0    | 0.0    | 0.1292
+2000 | 0.012 | 0.004349 | 0.006867 | 0.009541 | 0.013468 | 0.02318 | 0.01625 | 0.03966 |  43.56 | 0.0    | 0.0    | 0.3163
+4000 | 0.012 | 0.006115 | 0.010183 | 0.013376 | 0.016612 | 0.02927 | 0.01661 | 0.05555 |  82.84 | 0.0    | 0.0    | 0.3944
+8000 | 0.012 | 0.007977 | 0.013294 | 0.015975 | 0.019151 | 0.04756 | 0.02497 | 0.07231 | 129.60 | 0.5    | 2.0    | 0.4525
 
-Hall enhancement ratios (d_i=0.012 / d_i=0.004):
+Original Hall enhancement ratios (d_i=0.012 / d_i=0.004):
   S=1000: r_full_ratio=1.2135, dlog(r_full)/dlog(Lx/di)=-0.1762
   S=2000: r_full_ratio=1.2529, dlog(r_full)/dlog(Lx/di)=-0.2053
   S=4000: r_full_ratio=1.2871, dlog(r_full)/dlog(Lx/di)=-0.2298
   S=8000: r_full_ratio=1.7051, dlog(r_full)/dlog(Lx/di)=-0.4857
 
-Task 7 supra-threshold extrema (thresh=5e-5):
-  seed=31710001: nonzero_samples=36/114, first_t=6.08, max_N_X=1, max_N_O=3
-  seed=31710098: nonzero_samples=17/114, first_t=7.20, max_N_X=0, max_N_O=1
+Upstream numerical dissipation audit (320x640, c_f=1.080123, d_rus(rus=0.15)=2.531539e-04):
+  S= 1000 nu=5.00000e-04 rus=0.15: Pm_nom= 0.50 Pm_eff= 0.75 d_rus/eta0=0.25x
+  S= 2000 nu=5.00000e-04 rus=0.15: Pm_nom= 1.00 Pm_eff= 1.51 d_rus/eta0=0.51x
+  S= 4000 nu=5.00000e-04 rus=0.15: Pm_nom= 2.00 Pm_eff= 3.01 d_rus/eta0=1.01x
+  S= 8000 nu=5.00000e-04 rus=0.15: Pm_nom= 4.00 Pm_eff= 6.03 d_rus/eta0=2.03x
+  S= 4000 nu=1.00946e-03 rus=0.15: Pm_nom= 4.04 Pm_eff= 5.05 d_rus/eta0=1.01x
+  S= 8000 nu=3.78154e-04 rus=0.15: Pm_nom= 3.03 Pm_eff= 5.05 d_rus/eta0=2.03x
+  S=16000 nu=6.25000e-05 rus=0.15: Pm_nom= 1.00 Pm_eff= 5.05 d_rus/eta0=4.05x
+  S=16000 nu=5.00000e-04 rus=0.15: Pm_nom= 8.00 Pm_eff=12.05 d_rus/eta0=4.05x
+  S=32000 nu=5.00000e-04 rus=0.15: Pm_nom=16.00 Pm_eff=24.10 d_rus/eta0=8.10x
 
-Log-log OLS fits vs S:
-  d_i=0.004 r_full ~ S^+0.7240 (R^2=0.7443)
-  d_i=0.004 r_49   ~ S^+0.8315 (R^2=0.7472)
-  d_i=0.004 r_69   ~ S^+0.8862 (R^2=0.7119)
-  d_i=0.004 jmax   ~ S^+0.5454 (R^2=0.9049)
-  d_i=0.004 mr_49  ~ S^-0.1287 (R^2=0.9228)
-  d_i=0.012 r_full ~ S^+0.8751 (R^2=0.8568)
-  d_i=0.012 r_49   ~ S^+0.9729 (R^2=0.8513)
-  d_i=0.012 r_69   ~ S^+0.9725 (R^2=0.7960)
-  d_i=0.012 jmax   ~ S^+0.6005 (R^2=0.9335)
-  d_i=0.012 mr_49  ~ S^+0.1501 (R^2=0.4520)
+CHECK 4: Bit-identicality & legacy-vs-persistence extrema audit (6 exact reruns, seed 31710001):
+  r2_diag_S1k_di004_v02.json.gz          bit_diff=0 | leg_NO>0: 0 leg_bad: 0 -> p5e5_max=(2,1) act=2 bad=0
+  r2_diag_S2k_di004_v02.json.gz          bit_diff=0 | leg_NO>0: 0 leg_bad: 0 -> p5e5_max=(2,1) act=2 bad=0
+  r2_diag_S4k_di004_v02.json.gz          bit_diff=0 | leg_NO>0: 0 leg_bad: 0 -> p5e5_max=(2,1) act=2 bad=0
+  r2_diag_S8k_di004_v02.json.gz          bit_diff=0 | leg_NO>0: 0 leg_bad: 0 -> p5e5_max=(3,2) act=3 bad=0
+  r2_diag_S8k_di012_v02.json.gz          bit_diff=0 | leg_NO>0:36 leg_bad:20 -> p5e5_max=(4,3) act=4 bad=0
+  r2_diag_S16k_di008_v04_eH0.json.gz     bit_diff=0 | leg_NO>0:73 leg_bad:50 -> p5e5_max=(6,6) act=5 bad=0
 
-ALL CHECKS PASSED (PC-010633 original 8 shards)
+Revision-2 controlled, refinement, fixed-Pm_eff, and diagnostic runs (22/22 verified, |N_O-N_X|<=1 on EVERY sample):
+  r2_ctrl_S16k_di006_v04_eH1e7.json.gz nx=320 S=16000 di=0.006 v=0.04 nu=5.00e-04 eH=1e-07 ok=True  t= 9.00 rf=0.01865 r49=0.03166 r69=0.04083 r89=0.04900 ezX=0.05298 p5e5=(2,1) act=2
+  r2_ctrl_S16k_di006_v04_eH1e8.json.gz nx=320 S=16000 di=0.006 v=0.04 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01356 r49=0.02430 r69=0.02578 r89=0.02842 ezX=0.03502 p5e5=(4,3) act=4
+  r2_ctrl_S16k_di008_v02_eH1e8.json.gz nx=320 S=16000 di=0.008 v=0.02 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.00998 r49=0.01697 r69=0.02023 r89=0.02384 ezX=0.02844 p5e5=(4,3) act=4
+  r2_ctrl_S16k_di008_v04_eH1e8.json.gz nx=320 S=16000 di=0.008 v=0.04 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01519 r49=0.02755 r69=0.02756 r89=0.02348 ezX=0.03670 p5e5=(4,3) act=4
+  r2_ctrl_S16k_di012_v04_eH1e7.json.gz nx=320 S=16000 di=0.012 v=0.04 nu=5.00e-04 eH=1e-07 ok=True  t= 9.00 rf=0.02228 r49=0.03854 r69=0.04850 r89=0.05372 ezX=0.05657 p5e5=(3,2) act=3
+  r2_ctrl_S16k_di012_v04_eH1e8.json.gz nx=320 S=16000 di=0.012 v=0.04 nu=5.00e-04 eH=1e-08 ok=False t= 6.96 rf=0.04774 r49=0.06759 r69=0.24922 r89=nan ezX=0.05093 p5e5=(6,5) act=4
+  r2_ctrl_S32k_di006_v04_eH1e8.json.gz nx=320 S=32000 di=0.006 v=0.04 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01497 r49=0.02724 r69=0.02687 r89=0.02111 ezX=0.03541 p5e5=(5,4) act=4
+  r2_ctrl_S32k_di008_v04_eH1e8.json.gz nx=320 S=32000 di=0.008 v=0.04 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01782 r49=0.03149 r69=0.03094 r89=0.02653 ezX=0.04317 p5e5=(5,4) act=4
+  r2_ctrl_S8k_di006_v04_eH1e8.json.gz  nx=320 S= 8000 di=0.006 v=0.04 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01273 r49=0.02195 r69=0.02811 r89=0.03612 ezX=0.04316 p5e5=(3,2) act=3
+  r2_ctrl_S8k_di008_v02_eH1e8.json.gz  nx=320 S= 8000 di=0.008 v=0.02 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.00695 r49=0.01118 r69=0.01493 r89=0.02089 ezX=0.02395 p5e5=(4,3) act=4
+  r2_ctrl_S8k_di008_v04_eH1e8.json.gz  nx=320 S= 8000 di=0.008 v=0.04 nu=5.00e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01446 r49=0.02506 r69=0.03199 r89=0.04081 ezX=0.04562 p5e5=(4,3) act=4
+  r2_diag_S16k_di008_v04_eH0.json.gz   nx=320 S=16000 di=0.008 v=0.04 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.01395 r49=0.02300 r69=0.02524 r89=0.03614 ezX=0.04470 p5e5=(6,6) act=5
+  r2_diag_S1k_di004_v02.json.gz        nx=320 S= 1000 di=0.004 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00089 r49=0.00113 r69=0.00129 r89=0.00166 ezX=0.01899 p5e5=(2,1) act=2
+  r2_diag_S2k_di004_v02.json.gz        nx=320 S= 2000 di=0.004 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00324 r49=0.00499 r69=0.00692 r89=0.01015 ezX=0.01850 p5e5=(2,1) act=2
+  r2_diag_S4k_di004_v02.json.gz        nx=320 S= 4000 di=0.004 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00456 r49=0.00750 r69=0.01036 r89=0.01338 ezX=0.01810 p5e5=(2,1) act=2
+  r2_diag_S8k_di004_v02.json.gz        nx=320 S= 8000 di=0.004 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00466 r49=0.00760 r69=0.01048 r89=0.01375 ezX=0.01679 p5e5=(3,2) act=3
+  r2_diag_S8k_di012_v02.json.gz        nx=320 S= 8000 di=0.012 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00814 r49=0.01366 r69=0.01681 r89=0.02006 ezX=0.02464 p5e5=(4,3) act=4
+  r2_pmEff5_S16k_di008_v04_eH1e8.json.gz nx=320 S=16000 di=0.008 v=0.04 nu=6.25e-05 eH=1e-08 ok=True  t= 9.00 rf=0.01749 r49=0.02781 r69=0.03010 r89=0.03462 ezX=0.04305 p5e5=(5,4) act=4
+  r2_pmEff5_S4k_di008_v04_eH1e8.json.gz nx=320 S= 4000 di=0.008 v=0.04 nu=1.01e-03 eH=1e-08 ok=True  t= 9.00 rf=0.00944 r49=0.01598 r69=0.02285 r89=0.02941 ezX=0.03770 p5e5=(2,1) act=2
+  r2_pmEff5_S8k_di008_v04_eH1e8.json.gz nx=320 S= 8000 di=0.008 v=0.04 nu=3.78e-04 eH=1e-08 ok=True  t= 9.00 rf=0.01494 r49=0.02593 r69=0.03235 r89=0.03946 ezX=0.04576 p5e5=(4,3) act=4
+  r2_ref240_S8k_di004_v02.json.gz      nx=240 S= 8000 di=0.004 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00490 r49=0.00802 r69=0.01107 r89=0.01441 ezX=0.01728 p5e5=(3,2) act=3
+  r2_ref400_S8k_di004_v02.json.gz      nx=400 S= 8000 di=0.004 v=0.02 nu=5.00e-04 eH=0e+00 ok=True  t= 9.00 rf=0.00453 r49=0.00739 r69=0.01019 r89=0.01341 ezX=0.01659 p5e5=(3,2) act=3
 
-Upstream numerical dissipation & effective Pm audit (320x640, c_f=1.080123, D_rho=2.0e-4):
-  S= 1000 nu=5.00e-04 rus=0.15: Pm_nom=0.50 Pm_eff=0.75 d_rus/eta0=0.25x d_bz/eta0=0.06x
-  S= 2000 nu=5.00e-04 rus=0.15: Pm_nom=1.00 Pm_eff=1.51 d_rus/eta0=0.51x d_bz/eta0=0.13x
-  S= 4000 nu=5.00e-04 rus=0.15: Pm_nom=2.00 Pm_eff=3.01 d_rus/eta0=1.01x d_bz/eta0=0.25x
-  S= 8000 nu=5.00e-04 rus=0.15: Pm_nom=4.00 Pm_eff=6.03 d_rus/eta0=2.03x d_bz/eta0=0.51x
-  S= 8000 nu=1.25e-04 rus=0.15: Pm_nom=1.00 Pm_eff=3.03 d_rus/eta0=2.03x d_bz/eta0=0.51x
-  S=16000 nu=5.00e-04 rus=0.05: Pm_nom=8.00 Pm_eff=9.35 d_rus/eta0=1.35x d_bz/eta0=0.34x
-  S=16000 nu=6.25e-05 rus=0.15: Pm_nom=1.00 Pm_eff=5.05 d_rus/eta0=4.05x d_bz/eta0=1.01x
-
-Extended runs (320x640, seed=31710001; ok=False indicates explicit-Hall NaN/Inf abort at eta_H=0 after plasmoid onset):
-  ext_S8000_di008_Pm4_v02_r015.json.gz    ok=True  t= 9.00 r_f=0.005806 r_49=0.009564 MR_pk=0.05438 MR_49=0.02055 Jm=123.9 NX=1 NO=2 t_on=7.04
-  ext_S8000_di012_Pm1_v02_r015.json.gz    ok=True  t= 9.00 r_f=0.009299 r_49=0.015038 MR_pk=0.08176 MR_49=0.03455 Jm=131.2 NX=2 NO=2 t_on=5.60
-  ext_S16000_di008_Pm8_v04_r015.json.gz   ok=True  t= 9.00 r_f=0.013952 r_49=0.023004 MR_pk=0.21635 MR_49=0.08223 Jm=228.3 NX=1 NO=4 t_on=3.28
-  ext_S16000_di012_Pm8_v02_r005.json.gz   ok=False t= 6.80 r_f=0.006948 r_49=0.013465 MR_pk=0.05550 MR_49=0.03224 Jm=158.7 NX=6 NO=8 t_on=4.16
-  ext_S16000_di012_Pm1_v02_r015.json.gz   ok=False t= 7.28 r_f=0.009615 r_49=0.015845 MR_pk=0.12769 MR_49=0.05483 Jm=364.6 NX=3 NO=5 t_on=2.80
-  ext_S16000_di012_Pm1_v04_r005.json.gz   ok=False t= 3.28 r_f=0.003118 r_49=nan MR_pk=0.01896 MR_49=nan Jm=120.8 NX=0 NO=2 t_on=3.12
-
-CHECK 4 PASS: S=8000 (seed 31710001) r_full: di=0.004 (0.004656) < di=0.008 (0.005806) < di=0.012/Pm4 (0.008137) < di=0.012/Pm1 (0.009299)
-  resolved-only Hall ratio di=0.012/0.008 = 1.4014x; Pm=1 vs Pm=4 at di=0.012 = 1.1428x
-ALL CHECKS PASSED (PC-010633 partial Hall-MHD survey + 6 extended runs)
+CHECK 5 PASS: Key revision-2 scaling invariants verified:
+  S>Sc 2x2 (v=0.04, rus=0.15, nu=5e-4, eH=1e-8): S16k/di006=0.01356, S16k/di008=0.01519 (+12.0%), S32k/di006=0.01497 (+10.4%), S32k/di008=0.01782 (+17.3% vs S16k, +19.0% vs di006)
+  d_i=0.004 grid refinement (S=8k, v=0.02): 240=0.00490 -> 320=0.00466 (-5.0%) -> 400=0.00453 (-2.7%); p5e5=(3,2) act=3 on all 3 grids
+  Constant Pm_eff=5.05 (d_i=0.008, v=0.04, eH=1e-8): S4k=0.00944 (2,1) -> S8k=0.01494 (4,3) -> S16k=0.01749 (5,4)
+  v_drive (0.04/0.02, d_i=0.008, eH=1e-8): at S=8k rf=2.079x, r89=1.953x; at S=16k rf=1.522x, r89=0.985x
+ALL CHECKS PASSED (PC-010633 revision 2: 40/40 artifacts, 22 new controlled/diagnostic runs)

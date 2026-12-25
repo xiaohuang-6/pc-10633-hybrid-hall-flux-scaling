@@ -20,6 +20,54 @@
   },
   "artifacts": [
     {
+      "file": "ext_S16000_di008_Pm8_v04_r015.json.gz",
+      "uncompressed_bytes": 32876,
+      "uncompressed_sha256": "eaea2b3bbb41ba015b1f1f941272476323cb0bd115f036ccfc53362faaa1b8fb",
+      "compressed_bytes": 10145,
+      "compressed_sha256": "c6c169d592fb02eac8ad2607d1f6b5081e47537142d2fd5c76aff79b1e0ec8e6",
+      "note": "S=16000, d_i=0.008 (2.56 cells/di), nu=5e-4 (Pm=8), v=0.04, rus=0.15, ok=true"
+    },
+    {
+      "file": "ext_S16000_di012_Pm1_v02_r015.json.gz",
+      "uncompressed_bytes": 27117,
+      "uncompressed_sha256": "d5e785bf1842dfdf9773fce8f90d579d1d3dd8b6fde76aff166395a74e762f3c",
+      "compressed_bytes": 8313,
+      "compressed_sha256": "9a8f64b082689fed76a86d6772c48f0beb8c9e18ba55dff26d7d41be3b80e38d",
+      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=6.25e-5 (Pm=1), v=0.02, rus=0.15, NaN at t=7.301 after N_X=3, N_O=5"
+    },
+    {
+      "file": "ext_S16000_di012_Pm1_v04_r005.json.gz",
+      "uncompressed_bytes": 13201,
+      "uncompressed_sha256": "d07bf5800d4957aac467d2a33b926b48d2fb457d0429526d8578de18b623bf4b",
+      "compressed_bytes": 4257,
+      "compressed_sha256": "b3328cf4ddafc1500e67172e8bc87272dbbd317beb681af852308cc15d51160b",
+      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=6.25e-5 (Pm=1), v=0.04, rus=0.05, NaN at t=3.338 after N_O=2"
+    },
+    {
+      "file": "ext_S16000_di012_Pm8_v02_r005.json.gz",
+      "uncompressed_bytes": 25505,
+      "uncompressed_sha256": "8ccbdb0e5e4a7b87ddf83f42fae6721d0e182106c792e9270f7a44f221884ffc",
+      "compressed_bytes": 7802,
+      "compressed_sha256": "65af9508e1d69c0280529f377b1777da8004c6d8c543061bff4a954bf179621b",
+      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=5e-4 (Pm=8), v=0.02, rus=0.05, NaN at t=6.853 after N_X=6, N_O=8"
+    },
+    {
+      "file": "ext_S8000_di008_Pm4_v02_r015.json.gz",
+      "uncompressed_bytes": 33188,
+      "uncompressed_sha256": "cd2dcfbc4494ab292a9fe486373128a7ef54bc4b1eab462235f1c748d79e25b9",
+      "compressed_bytes": 9936,
+      "compressed_sha256": "5222d3ccfe72a083f04eb99ba09ac41293088bcc48c3de8f07864be65278fee4",
+      "note": "S=8000, d_i=0.008 (2.56 cells/di), nu=5e-4 (Pm=4), v=0.02, rus=0.15, ok=true"
+    },
+    {
+      "file": "ext_S8000_di012_Pm1_v02_r015.json.gz",
+      "uncompressed_bytes": 33132,
+      "uncompressed_sha256": "83c9927b6d4ec56f902a2caa0b62540c1e1ff6a9708ef2d13514992285ef2d15",
+      "compressed_bytes": 9961,
+      "compressed_sha256": "8aef19962a7c1922e0a7a45d9df386632adeb8e1f6eeb0082d9b3a6f516ba860",
+      "note": "S=8000, d_i=0.012 (3.84 cells/di), nu=1.25e-4 (Pm=1), v=0.02, rus=0.15, ok=true"
+    },
+    {
       "file": "problem.json.gz",
       "uncompressed_bytes": 3589,
       "uncompressed_sha256": "650e0a5fa7c42499992ed22126d46a90af3a43539824d2a23a8cd3d5492f0480",
@@ -28,16 +76,187 @@
       "note": "Lossless gzip of original problem.json"
     },
     {
+      "file": "r2_ctrl_S16k_di006_v04_eH1e7.json.gz",
+      "uncompressed_bytes": 196508,
+      "uncompressed_sha256": "eb52756c8a16ea64bb5f75c1f9c79e4261a24983dbe6d32bd9aba0446d009c77",
+      "compressed_bytes": 55170,
+      "compressed_sha256": "beaaf1e8cac3856fa4711f69c9a0cb93651f33409b47c679b439cfc52a90a3b8",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S16k_di006_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 229933,
+      "uncompressed_sha256": "df6d77e3bcba4b02b579787096ef4983d667c06f3973917b6d5825f93ae1215e",
+      "compressed_bytes": 68477,
+      "compressed_sha256": "70b95db0dd62921712d95c2983565c06c09f4ae863c885c8438a9d0baeff2da5",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S16k_di008_v02_eH1e8.json.gz",
+      "uncompressed_bytes": 247672,
+      "uncompressed_sha256": "e0492f4ed4843fdd81c637f61061d5676588488af65d811b643516bf4111377b",
+      "compressed_bytes": 74181,
+      "compressed_sha256": "ba25b4be54f0aaef6c78bf7029ed29970b849063ee3e0aa8ce933c47fe318077",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S16k_di008_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 236216,
+      "uncompressed_sha256": "8aa0128bbdbe7adca1ecfe8fd6b34af1d9f8a7048a583ddad4cd335ba43705b3",
+      "compressed_bytes": 71150,
+      "compressed_sha256": "1e72dcea6089941741988e985ea63295c78dbd0a2c0235f3075f8c5df0acf2d1",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S16k_di012_v04_eH1e7.json.gz",
+      "uncompressed_bytes": 201268,
+      "uncompressed_sha256": "7e1cd85e5551f9a9f6c8df44b950a5f124acf3d3b94bdcf6a436739086c728cf",
+      "compressed_bytes": 57391,
+      "compressed_sha256": "0a1a58e15d12323c66bbbda4772b8d1df597d9b388e35ba567c816e66313f560",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S16k_di012_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 199489,
+      "uncompressed_sha256": "3460582449b6ad587932b24c8d455a358f7171141b5652a94e7ce93d86791a82",
+      "compressed_bytes": 61580,
+      "compressed_sha256": "01ed46eed4d05ed5d971e22a7144ebd45bec071f9b6dbe7792d3d27bdb9a7530",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S32k_di006_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 239893,
+      "uncompressed_sha256": "6ebd44e16ab6b47c315471f20e7abf49d1de30818d341dedc63469b3a54f456a",
+      "compressed_bytes": 72292,
+      "compressed_sha256": "473e3628e1b84d7444d7e0302dbe979a6a681444d27452b220fecf60a279b919",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S32k_di008_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 247868,
+      "uncompressed_sha256": "37002b1b5d6356f00731a4957b945f89586a6a23462416bd8ff5c25a19423e7d",
+      "compressed_bytes": 75508,
+      "compressed_sha256": "73e824ff608af135ba61123da5cd85e37ccd0ace010850998bae594a709d872b",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S8k_di006_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 205256,
+      "uncompressed_sha256": "a3e9bf5e5d4b9d089ef55b50e2b20ce70ab746cc22ef39072dd8d974984660f8",
+      "compressed_bytes": 58379,
+      "compressed_sha256": "ac967c211631316a5846f126515bacb1ba59da0bc53360f0c996951b30a2e803",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S8k_di008_v02_eH1e8.json.gz",
+      "uncompressed_bytes": 218222,
+      "uncompressed_sha256": "7f1ed2091c0aa1f3207da6ae3f36d2db8c2766223eecce03144466be05718157",
+      "compressed_bytes": 62883,
+      "compressed_sha256": "1733a296ba186a624365e954aa1146c70381100356a949c192771a10ae475542",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ctrl_S8k_di008_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 209593,
+      "uncompressed_sha256": "b7335a4393772269e2031dea4e49c968de7aa6e81d66567714e4a3383173d570",
+      "compressed_bytes": 60273,
+      "compressed_sha256": "3468b305ed33e9dc4b68119a745ff61e0761fd72895f717ecaf09359ab6affa2",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_diag_S16k_di008_v04_eH0.json.gz",
+      "uncompressed_bytes": 255700,
+      "uncompressed_sha256": "9c6daf75dda5c9862f139d4056dd4a3982b6a9570393b5acac0bc74b2ee992b3",
+      "compressed_bytes": 78700,
+      "compressed_sha256": "7448f3bbdbad052428c4efe8e862437fcd2278169e248964ae0258daffb16d45",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_diag_S1k_di004_v02.json.gz",
+      "uncompressed_bytes": 189861,
+      "uncompressed_sha256": "62da998afddb750f40d8df9b9ce053755aee6c76700a02dda89c32756bc31b90",
+      "compressed_bytes": 49790,
+      "compressed_sha256": "6d31430ece2c38aca1a978f42bb9ad03aeb438c2a82bc545928cb01a06b6dcd1",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_diag_S2k_di004_v02.json.gz",
+      "uncompressed_bytes": 192100,
+      "uncompressed_sha256": "9d504041cf54ba11adad1a0f1d2cd2c5fa47959626a251394db4edc343cab09d",
+      "compressed_bytes": 51969,
+      "compressed_sha256": "358411922a5eee97ec2aa13f57347436cd5cc56a10eeb9e8e260fd81c545ace4",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_diag_S4k_di004_v02.json.gz",
+      "uncompressed_bytes": 195327,
+      "uncompressed_sha256": "22d2f960668d4cd3bbfbc03c3ae7070930f58ca950b70aac73f198bdbaccfd71",
+      "compressed_bytes": 53150,
+      "compressed_sha256": "2cdac7e5b7062080072ea410c0a0d6e1692923011f0b03c5d2e216fb77ac939a",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_diag_S8k_di004_v02.json.gz",
+      "uncompressed_bytes": 209282,
+      "uncompressed_sha256": "69f6cfdb0fee6db0b0306b60a81f0e27a1eae68ddab880615d37d76f6b67cebd",
+      "compressed_bytes": 58851,
+      "compressed_sha256": "a9699bf32f38e02eabe5e06ead2302fed878a57e8c3c01035650329917941852",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_diag_S8k_di012_v02.json.gz",
+      "uncompressed_bytes": 244428,
+      "uncompressed_sha256": "4d2df2ab97b07c1907eeaa1f164095f48893d012a2002635e8aa2dd1b0fa8f60",
+      "compressed_bytes": 72977,
+      "compressed_sha256": "63bf574cf1a8996dec11627916102e44d93ab3c8776d8d39bf1b71a6197a267d",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_pmEff5_S16k_di008_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 245192,
+      "uncompressed_sha256": "06068eb44f80e197a081007d73d11b81de7aa4a22ee9f43cfef921cd69fe1074",
+      "compressed_bytes": 74717,
+      "compressed_sha256": "31333ea02b42415db83fd9cdb5a337f31217bd6a3a5f3d86a10d5e676d54c20d",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_pmEff5_S4k_di008_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 195746,
+      "uncompressed_sha256": "12606fcb056ba1f856dd53e927ee8b60ed813394c1a01c15b13b4780fb25e2dc",
+      "compressed_bytes": 54516,
+      "compressed_sha256": "bfd6aa5e8b26f3f4c38d22fc8d84b45cf8eb654db45dbbca1216b1cea8fc7c7c",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_pmEff5_S8k_di008_v04_eH1e8.json.gz",
+      "uncompressed_bytes": 211301,
+      "uncompressed_sha256": "32980c204cd430b2b02806573647a059cd91299e31158c793b8e8b381d6db541",
+      "compressed_bytes": 61033,
+      "compressed_sha256": "8efef79a2680d8ea0baea0c97b77415b29fc4850765c1413e091101a3ba5fc6c",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ref240_S8k_di004_v02.json.gz",
+      "uncompressed_bytes": 212988,
+      "uncompressed_sha256": "10ff7814e68aa9eea57437b99ea9c0dc185391b0dfd9bd16c0950f1491c73cc5",
+      "compressed_bytes": 59365,
+      "compressed_sha256": "74bb5e5806a872b86c1bd73a38e9561c4b7820122400f98f5007ff872e687d3c",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
+      "file": "r2_ref400_S8k_di004_v02.json.gz",
+      "uncompressed_bytes": 205299,
+      "uncompressed_sha256": "27ecb46f1dce0c917613d4d01a387c5baf1286998254787f8caed2e8ed984045",
+      "compressed_bytes": 58030,
+      "compressed_sha256": "4621ba3d950525f37352f7cd9c2d99c1628241a093709c60a849a9205e6db27a",
+      "note": "Revision-2 diagnostic/controlled run (seed 31710001)"
+    },
+    {
       "file": "results_0.json.gz",
       "uncompressed_bytes": 65329,
       "uncompressed_sha256": "60c00d94a69c7eae2fb0050024fa12e1f5ddeb6cd67dafbad28db31201db4d40",
       "compressed_bytes": 18367,
       "compressed_sha256": "f22b17cdef8d4d744ab2dda306b898a3b93893872ecaccb348b4d4f3b9091520",
-      "task_id": 0,
-      "S": 1000,
-      "d_i": 0.004,
-      "L_over_di": 250,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_0.json"
     },
     {
@@ -46,11 +265,6 @@
       "uncompressed_sha256": "3c05984dff25c0c02ba91c9c4994b270292f991f575d90a783f709938475aca2",
       "compressed_bytes": 18458,
       "compressed_sha256": "cb54ad202106c6ee077449494960feb69864599a694b6eb793653bff7ddd1066",
-      "task_id": 1,
-      "S": 2000,
-      "d_i": 0.004,
-      "L_over_di": 250,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_1.json"
     },
     {
@@ -59,11 +273,6 @@
       "uncompressed_sha256": "5edaf3dcabadf5b9cd2617b66152cf77f705ea6dd87d9f92cd6735c048cf3b10",
       "compressed_bytes": 18573,
       "compressed_sha256": "f31d1e3268651ac465495e3945457a133441ccf03ddb6fffdf9c95242cdb23a8",
-      "task_id": 2,
-      "S": 4000,
-      "d_i": 0.004,
-      "L_over_di": 250,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_2.json"
     },
     {
@@ -72,11 +281,6 @@
       "uncompressed_sha256": "f625436e8915611da45204a83817eea3d46e58dfe28d34f22ad31a19f008fe9f",
       "compressed_bytes": 18532,
       "compressed_sha256": "d8fedf626a9e2372978af32ef3820ab57b9f45c3dad7435795b0774f63115a72",
-      "task_id": 3,
-      "S": 8000,
-      "d_i": 0.004,
-      "L_over_di": 250,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_3.json"
     },
     {
@@ -85,11 +289,6 @@
       "uncompressed_sha256": "287bda9065a9bcc67fb157adb2653beb07072fd5a0431a8f74d3ff315ceb872f",
       "compressed_bytes": 18398,
       "compressed_sha256": "a447dd7d1ba769f67a0c24c82a4d8d2c166d163732f8e318ff5f8ebd316d25da",
-      "task_id": 4,
-      "S": 1000,
-      "d_i": 0.012,
-      "L_over_di": 83.33333333,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_4.json"
     },
     {
@@ -98,11 +297,6 @@
       "uncompressed_sha256": "312e6ff94a3f0c42bb3c6fca7956409ad88e496c278a595da5cbe75e97dea61a",
       "compressed_bytes": 18524,
       "compressed_sha256": "6081c57b9f05fde9d6915b44e3b4e968356a23cafb2d9f0eb810ac8b38628f55",
-      "task_id": 5,
-      "S": 2000,
-      "d_i": 0.012,
-      "L_over_di": 83.33333333,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_5.json"
     },
     {
@@ -111,11 +305,6 @@
       "uncompressed_sha256": "c92f4ebbca2ce99187b8cb6dfac49b986e45ca8cc1d49c33aa9fee3d9522a7e7",
       "compressed_bytes": 18728,
       "compressed_sha256": "035eb2314b10ad4df4a9fa88582d42260df317449afa08f62a4174b7e798ad76",
-      "task_id": 6,
-      "S": 4000,
-      "d_i": 0.012,
-      "L_over_di": 83.33333333,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_6.json"
     },
     {
@@ -124,11 +313,6 @@
       "uncompressed_sha256": "ee3c5ad805ef78a53bfc147be845a667b87553c803aa77f0572467c75c94e3c0",
       "compressed_bytes": 18693,
       "compressed_sha256": "76c25e30e8bbe638e8f5bef978994fdf7ac24374f403f5ce19465d024660e60a",
-      "task_id": 7,
-      "S": 8000,
-      "d_i": 0.012,
-      "L_over_di": 83.33333333,
-      "n_seeds": 2,
       "note": "Lossless gzip of shard results_7.json"
     },
     {
@@ -140,59 +324,19 @@
       "note": "Comment-sanitized C++17/OpenMP solver source (removed 2 compute-facility names in comments; zero code/numerics changes)"
     },
     {
-      "file": "ext_S8000_di008_Pm4_v02_r015.json.gz",
-      "compressed_bytes": 9936,
-      "compressed_sha256": "5222d3ccfe72a083f04eb99ba09ac41293088bcc48c3de8f07864be65278fee4",
-      "uncompressed_bytes": 33188,
-      "uncompressed_sha256": "cd2dcfbc4494ab292a9fe486373128a7ef54bc4b1eab462235f1c748d79e25b9",
-      "note": "S=8000, d_i=0.008 (2.56 cells/di), nu=5e-4 (Pm=4), v=0.02, rus=0.15, ok=true"
-    },
-    {
-      "file": "ext_S8000_di012_Pm1_v02_r015.json.gz",
-      "compressed_bytes": 9961,
-      "compressed_sha256": "8aef19962a7c1922e0a7a45d9df386632adeb8e1f6eeb0082d9b3a6f516ba860",
-      "uncompressed_bytes": 33132,
-      "uncompressed_sha256": "83c9927b6d4ec56f902a2caa0b62540c1e1ff6a9708ef2d13514992285ef2d15",
-      "note": "S=8000, d_i=0.012 (3.84 cells/di), nu=1.25e-4 (Pm=1), v=0.02, rus=0.15, ok=true"
-    },
-    {
-      "file": "ext_S16000_di008_Pm8_v04_r015.json.gz",
-      "compressed_bytes": 10145,
-      "compressed_sha256": "c6c169d592fb02eac8ad2607d1f6b5081e47537142d2fd5c76aff79b1e0ec8e6",
-      "uncompressed_bytes": 32876,
-      "uncompressed_sha256": "eaea2b3bbb41ba015b1f1f941272476323cb0bd115f036ccfc53362faaa1b8fb",
-      "note": "S=16000, d_i=0.008 (2.56 cells/di), nu=5e-4 (Pm=8), v=0.04, rus=0.15, ok=true"
-    },
-    {
-      "file": "ext_S16000_di012_Pm8_v02_r005.json.gz",
-      "compressed_bytes": 7802,
-      "compressed_sha256": "65af9508e1d69c0280529f377b1777da8004c6d8c543061bff4a954bf179621b",
-      "uncompressed_bytes": 25505,
-      "uncompressed_sha256": "8ccbdb0e5e4a7b87ddf83f42fae6721d0e182106c792e9270f7a44f221884ffc",
-      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=5e-4 (Pm=8), v=0.02, rus=0.05, NaN at t=6.853 after N_X=6, N_O=8"
-    },
-    {
-      "file": "ext_S16000_di012_Pm1_v02_r015.json.gz",
-      "compressed_bytes": 8313,
-      "compressed_sha256": "9a8f64b082689fed76a86d6772c48f0beb8c9e18ba55dff26d7d41be3b80e38d",
-      "uncompressed_bytes": 27117,
-      "uncompressed_sha256": "d5e785bf1842dfdf9773fce8f90d579d1d3dd8b6fde76aff166395a74e762f3c",
-      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=6.25e-5 (Pm=1), v=0.02, rus=0.15, NaN at t=7.301 after N_X=3, N_O=5"
-    },
-    {
-      "file": "ext_S16000_di012_Pm1_v04_r005.json.gz",
-      "compressed_bytes": 4257,
-      "compressed_sha256": "b3328cf4ddafc1500e67172e8bc87272dbbd317beb681af852308cc15d51160b",
-      "uncompressed_bytes": 13201,
-      "uncompressed_sha256": "d07bf5800d4957aac467d2a33b926b48d2fb457d0429526d8578de18b623bf4b",
-      "note": "S=16000, d_i=0.012 (3.84 cells/di), nu=6.25e-5 (Pm=1), v=0.04, rus=0.05, NaN at t=3.338 after N_O=2"
+      "file": "solve_mhd_diag.cpp.gz",
+      "uncompressed_bytes": 47643,
+      "uncompressed_sha256": "e1bff24a958ac4aea2a238a4810a37004fdf459b8549d98d8cb11819dfbcfaa9",
+      "compressed_bytes": 12534,
+      "compressed_sha256": "be9e7fee85db9a74bb8f66e6db43ec233d6d831e58341008430df6c256c0bf89",
+      "note": "Diagnostic-enhanced copy of solve_mhd_ext.cpp (bit-identical physics; adds dominant-X E_z decomposition and persistence-based N_X, N_O, N_X_act)"
     },
     {
       "file": "solve_mhd_ext.cpp.gz",
-      "compressed_bytes": 10062,
-      "compressed_sha256": "8e9ac03328f4ddbe7d17be44adf98b9f2a852b891883ac089cdd838888c99d58",
       "uncompressed_bytes": 38772,
       "uncompressed_sha256": "3c8aa832fd60c809e1c9fb899998a33dd535f1b67adc56da1a83c5e1f4be1893",
+      "compressed_bytes": 10062,
+      "compressed_sha256": "8e9ac03328f4ddbe7d17be44adf98b9f2a852b891883ac089cdd838888c99d58",
       "note": "Parameterized wrapper around solve.cpp adding --custom --rusanov --nu --v-drive --D-rho and logging Pm, d_rus_up, d_bz_up."
     }
   ]

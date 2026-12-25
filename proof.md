@@ -1,144 +1,130 @@
-# Quantitative Analysis and Scope — PC-010633
+# Quantitative Analysis and Scope — PC-010633 (Revision 2)
 
-## 1. Problem Context
+## 1. Problem Context and Revision-2 Summary
 
 Physics Commons problem **PC-010633** asks how the normalized net flux transfer rate (reconnected flux per unit time and unit span divided by $B_{\mathrm{rec}} V_A$) and the number of concurrently active reconnection sites depend on the Lundquist number $S = L V_A / \eta_m$ and normalized system size $L / \ell_i$ in the hybrid multiple-X-line regime (Ji et al. 2022; Stanier et al. 2019; Huang & Bhattacharjee 2024; Ji, Yamada et al. 2026).
 
-This archive provides a **partial computational result** using a 2.5D compressible resistive + Hall-MHD solver (`data/solve.cpp.gz`) that adapts a paired Hall-control Harris-sheet configuration. It does **not** resolve the full 3D collisionless/kinetic hybrid scaling law.
+This archive provides a **partial computational result** using a 2.5D compressible resistive + Hall-MHD solver (`data/solve.cpp.gz`, plus bit-identical diagnostic wrapper `data/solve_mhd_diag.cpp.gz`). It does **not** resolve the full 3D collisionless/kinetic hybrid scaling law.
 
-## 2. Numerical Model and Parameter Grid
+**Revision 2 adds 22 new diagnostic/controlled runs (`40` total manifest `.gz` artifacts, `21/22` completing `t_end = 9.0`) directly addressing all three revision-2 review points:**
+1. **Controlled `S > S_c ~ 10⁴` factorial varying `S` and `L/d_i` one at a time** at identical `v_drive = 0.04, rus = 0.15, nu = 5e-4, eta_H = 1e-8`: full `3×2` matrix `{S = 8k, 16k, 32k} × {d_i = 0.006, 0.008}` (all `ok = true, t = 9.0`), plus `eta_H = 1e-7` stabilization reaching `ok = true, t = 9.0` at `S = 16000, d_i = 0.012`.
+2. **Grid-refinement, `v_drive`, and fixed-`Pm_eff` checks:** `240×480 → 320×640 → 400×800` grid refinement on `d_i = 0.004` (`0.96 → 1.28 → 1.60` cells/`d_i`), `v_drive = 0.02` vs. `0.04` comparisons at both `S = 8000` and `S = 16000` (`d_i = 0.008, eta_H = 1e-8`), and an exact constant **`Pm_eff = 5.05`** ladder across `S = 4000, 8000, 16000`.
+3. **Grid-independent topological extrema count `(N_X, N_O)` and active X-point count `N_X_act`:** Replaced the legacy 2-cell `5e-5` test with 1D adjacent-pair persistence cancellation along `ψ(x_c, y)` (`|N_O - N_X| ≤ 1` guaranteed on **100% of samples — `0` violations across all 22 runs**), and **withdrew** earlier claims that `N_X = N_O = 0` in 7/8 original pairs.
 
-The solver evolves $(\rho, m_x, m_y, m_z, u_{\mathrm{int}}, \psi, B_z)$ with exact $\nabla \cdot \mathbf{B} = 0$ via the flux function $\psi = A_z$ ($\mathbf{B} = (\partial_y \psi, -\partial_x \psi, B_z)$) and SSP-RK3 time integration with local Rusanov stabilization:
+## 2. Numerical Model and Original Parameter Grid
 
-$$\mathbf{E} = -\mathbf{v} \times \mathbf{B} + \frac{d_i}{\rho}(\mathbf{J} \times \mathbf{B}) + \eta_0 \mathbf{J}.$$
+The solver evolves $(\rho, m_x, m_y, m_z, u_{\mathrm{int}}, \psi, B_z)$ with exact $\nabla \cdot \mathbf{B} = 0$ via $\mathbf{B} = (\partial_y \psi, -\partial_x \psi, B_z)$ and SSP-RK3 time integration with local Rusanov stabilization:
 
-Anomalous resistivity ($\eta_{\mathrm{anom}}$) and electron hyper-resistivity ($\eta_H$) are both set to zero, and the guide field is zero ($B_{z,0} = 0$, antiparallel inflow).
+$$\mathbf{E} = -\mathbf{v} \times \mathbf{B} + \frac{d_i}{\rho}(\mathbf{J} \times \mathbf{B}) + \eta_0 \mathbf{J} - \eta_H \nabla^2 \mathbf{J}_z \hat{\mathbf{z}}.$$
 
-| Parameter | Value |
-|---|---|
-| Grid `(nx, ny)` | `(320, 640)` |
-| Domain `(Lx, Ly)` | `(1.0, 2.0)` ($\Delta x = \Delta y = 0.003125$) |
-| Equilibrium | Harris sheet: $B_0 = 1.0$, $\rho_0 = 1.0$, $\rho_c = 0.5$, $w_0 = 0.025$, $\beta_0 = 0.2$, $B_g = 0.0$ |
-| EOS & dissipation | $\gamma = 5/3$, $\nu = 5 \times 10^{-4}$, $D_\rho = 2 \times 10^{-4}$, $\eta_{\mathrm{anom}} = 0$, $\eta_H = 0$ |
-| Boundary drive | Converging inflow $v_{\mathrm{drive}} = 0.02 \tanh(t) \exp(-(2y/L_y)^6)$ at $x = \pm L_x/2$; open outflow with reverse-flow clamp at $y = \pm L_y/2$ |
-| Perturbation | Central tearing mode ($\epsilon_{\mathrm{pert}} = 0.015$) plus 12-mode random-phase noise ($\epsilon_{\mathrm{noise}} = 0.002$) |
-| Time horizon | $t_{\mathrm{end}} = 9.0$, diagnostic cadence $\Delta t_{\mathrm{diag}} = 0.08$ (114 samples/seed, including $t = 0$) |
-| Seeds per task | 2 (`31710001`, `31710098`) |
-| `eta0` ($S = 1/\eta_0$) | `0.001` (`1000`), `0.0005` (`2000`), `0.00025` (`4000`), `0.000125` (`8000`) |
-| `d_i` (`Lx/d_i`, `Ly/d_i`) | `0.004` (`250.0`, `500.0`; 1.28 cells/$d_i$), `0.012` (`83.33`, `166.67`; 3.84 cells/$d_i$) |
+Original 8-shard sweep: `(nx, ny) = (320, 640)`, `(Lx, Ly) = (1.0, 2.0)`, Harris sheet (`B0=1, rho0=1, rhoc=0.5, w0=0.025, beta0=0.2, bg=0`), `gamma=5/3`, `nu=5e-4`, `D_rho=2e-4`, `eta_anom=0`, `eta_H=0`, `v_drive=0.02`, `rus=0.15`, `t_end=9.0`, `diag_dt=0.08` (114 samples/seed), seeds `{31710001, 31710098}`, `S ∈ {1000, 2000, 4000, 8000}`, `d_i ∈ {0.004, 0.012}`.
 
-Note on length normalization: the solver defines `S = 1 / eta0` and `L_over_di = Lx / d_i` using $L_x = 1.0$, $B_0 = 1.0$, $\rho_0 = 1.0$ ($V_A = 1.0$). Along the outflow direction $L_y = 2.0$, so $L_y / d_i = 2 (L_x / d_i)$ and $S_y = L_y V_A / \eta_0 = 2 S$.
+## 3. Diagnostic Definitions (Including Grid-Independent Extrema)
 
-## 3. Diagnostic Definitions
+All centerline diagnostics are evaluated along `i_c = NG + n_x/2` (`x_c = +0.5 Δx`):
+- `Phi_rec(t) = max_y ψ(x_c, y, t) - min_y ψ(x_c, y, t)`.
+- `r_full = (Phi_rec(9) - Phi_rec(0)) / 9`; `r_49`, `r_69`, `r_89` are OLS slopes over `t ∈ [4,9]`, `[6,9]`, `[8,9]`.
+- `ez_domX`: `E_z(x_c, y_X)` at the deepest surviving X-point (`τ = 5 × 10⁻⁵`), decomposed into `E_res`, `E_hall`, `E_mot`, and `E_hyp = E_z - E_res - E_hall - E_mot`.
+- **Persistence-based `(N_X, N_O)_{p5e5}` (grid-independent):** Collapse flat plateaus of `ψ(x_c, y)`, extract strictly alternating interior local minima (X-points) and maxima (O-points), and iteratively cancel the smallest adjacent interior pair with `|Δψ| < τ` (`τ = 5×10⁻⁵, 10⁻⁴, 5×10⁻⁴`). Removing adjacent `(X, O)` pairs mathematically guarantees `|N_O - N_X| ≤ 1` at every sample independent of `Δy`.
+- **Active X-points `N_X_act`:** Surviving interior X-points at `τ = 5 × 10⁻⁵` with `E_z(x_c, y_X) > max(0.002, 0.25 v_drive B_0)`.
+- Legacy 2-cell counts (`Δψ > 5e-5` within 2 cells) are retained in tables **solely for backward audit**.
 
-At each diagnostic time along the centerline $x = 0$:
+## 4. Original Seed-Averaged Results (16/16 Runs, `320×640, v_drive = 0.02, rus = 0.15, eta_H = 0`)
 
-- **Reconnected flux:** $\Phi_{\mathrm{rec}}(t) = \max_y \psi(0, y, t) - \min_y \psi(0, y, t)$.
-- **Full-window global transfer rate:** $r_{\mathrm{full}} = (\Phi_{\mathrm{rec}}(9) - \Phi_{\mathrm{rec}}(0)) / 9$.
-- **Late-window OLS slopes:** $r_{49}$ and $r_{69}$ are ordinary least-squares slopes of $\Phi_{\mathrm{rec}}(t)$ over $t \in [4, 9]$ and $t \in [6, 9]$, respectively.
-- **Peak finite-difference rate:** $r_{\max} = \max_k (\Phi_{\mathrm{rec}}(t_k) - \Phi_{\mathrm{rec}}(t_{k-1})) / (t_k - t_{k-1})$.
-- **Normalized local electric field:** $M_R(t) = \max_y |E_z(0, y, t)| / (B_0 V_A)$, with peak $M_{R,\mathrm{peak}} = \max_t M_R(t)$ and late-time mean $M_{R,49}$ over $t \in [4, 9]$.
-- **Extrema counts:** $N_X$ (local minima of $\psi(0, y)$) and $N_O$ (local maxima of $\psi(0, y)$) whose two-cell prominence exceeds `thresh = 0.002 * B0 * w0 = 5e-5`.
-- **Unadjusted energy drift:** $\mathrm{drift}(t) = (E_{\mathrm{tot}}(t) - E_{\mathrm{tot}}(0)) / E_{\mathrm{tot}}(0)$, which **does not** subtract boundary Poynting or advective fluxes.
+| Task | `S` | `d_i` | `r_full` | `r_49` | `r_69` | `r_89` | `Phi_end` | `J_max` | Legacy `N_X, N_O` (audit) | `drift_end` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|
+| 0 | 1000 | 0.004 | 0.000975 | 0.001271 | 0.001448 | 0.001889 | 0.00929 | 40.09 | `0.0, 0.0` | 0.1233 |
+| 1 | 2000 | 0.004 | 0.003471 | 0.005385 | 0.007439 | 0.010833 | 0.03176 | 40.66 | `0.0, 0.0` | 0.3104 |
+| 2 | 4000 | 0.004 | 0.004751 | 0.007849 | 0.010670 | 0.013586 | 0.04327 | 72.78 | `0.0, 0.0` | 0.4008 |
+| 3 | 8000 | 0.004 | 0.004678 | 0.007654 | 0.009950 | 0.013366 | 0.04262 | 116.41 | `0.0, 0.0` | 0.4502 |
+| 4 | 1000 | 0.012 | 0.001183 | 0.001601 | 0.001890 | 0.002593 | 0.01117 | 40.09 | `0.0, 0.0` | 0.1292 |
+| 5 | 2000 | 0.012 | 0.004349 | 0.006867 | 0.009541 | 0.013468 | 0.03966 | 43.56 | `0.0, 0.0` | 0.3163 |
+| 6 | 4000 | 0.012 | 0.006115 | 0.010183 | 0.013376 | 0.016612 | 0.05555 | 82.84 | `0.0, 0.0` | 0.3944 |
+| 7 | 8000 | 0.012 | 0.007977 | 0.013294 | 0.015975 | 0.019151 | 0.07231 | 129.60 | `0.5, 2.0` | 0.4525 |
 
-## 4. Seed-Averaged Results (16/16 Runs Converged to `t_end = 9.0`)
+*(Hall enhancement ratios `d_i=0.012 / 0.004` on `r_full`: `1.2135, 1.2529, 1.2871, 1.7051` at `S = 1000, 2000, 4000, 8000`. Note: exact `r_89` values for every shard are printed by `./verify.sh` in `check_output.txt`. Legacy `N_X = N_O = 0` statements for tasks 0–6 are **withdrawn**; see Section 8.)*
 
-All 16 runs (8 shards × 2 seeds) completed with `converged_ok = true`, finite diagnostics, and `final_t = 9.0` (180,563 time steps per seed for `d_i = 0.004`; 541,688 time steps per seed for `d_i = 0.012`).
+## 5. Controlled `S > S_c ~ 10⁴` Factorial (`320×640, v_drive = 0.04, rus = 0.15, nu = 5×10⁻⁴`, seed `31710001`)
 
-| Task | `S` | `d_i` | `r_full` | `r_49` | `r_69` | `r_max` | `M_R_peak` | `M_R_49` | `r_full/M_R_peak` | `r_49/M_R_49` | `Phi_end` | `J_max` | `N_X_max` | `N_O_max` | `drift_end` |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 1000 | 0.004 | 0.000975 | 0.001271 | 0.001448 | 0.00234 | 0.04009 | 0.01769 | 0.0243 | 0.0718 | 0.00929 | 40.09 | 0.0 | 0.0 | 0.1233 |
-| 1 | 2000 | 0.004 | 0.003471 | 0.005385 | 0.007439 | 0.01275 | 0.02087 | 0.01522 | 0.1663 | 0.3538 | 0.03176 | 40.66 | 0.0 | 0.0 | 0.3104 |
-| 2 | 4000 | 0.004 | 0.004751 | 0.007849 | 0.010670 | 0.01464 | 0.02124 | 0.01399 | 0.2236 | 0.5609 | 0.04327 | 72.78 | 0.0 | 0.0 | 0.4008 |
-| 3 | 8000 | 0.004 | 0.004678 | 0.007654 | 0.009950 | 0.01437 | 0.03125 | 0.01351 | 0.1497 | 0.5665 | 0.04262 | 116.41 | 0.0 | 0.0 | 0.4502 |
-| 4 | 1000 | 0.012 | 0.001183 | 0.001601 | 0.001890 | 0.00324 | 0.04009 | 0.01778 | 0.0295 | 0.0900 | 0.01117 | 40.09 | 0.0 | 0.0 | 0.1292 |
-| 5 | 2000 | 0.012 | 0.004349 | 0.006867 | 0.009541 | 0.01545 | 0.02318 | 0.01625 | 0.1876 | 0.4226 | 0.03966 | 43.56 | 0.0 | 0.0 | 0.3163 |
-| 6 | 4000 | 0.012 | 0.006115 | 0.010183 | 0.013376 | 0.01821 | 0.02927 | 0.01661 | 0.2089 | 0.6129 | 0.05555 | 82.84 | 0.0 | 0.0 | 0.3944 |
-| 7 | 8000 | 0.012 | 0.007977 | 0.013294 | 0.015975 | 0.02146 | 0.04756 | 0.02497 | 0.1677 | 0.5324 | 0.07231 | 129.60 | 0.5 | 2.0 | 0.4525 |
+### 5.1 Matched `η_H = 10⁻⁸` Matrix (Full `3×2`: `{S = 8k, 16k, 32k} × {d_i = 0.006, 0.008}`, all `ok = true, t = 9.00`)
 
-*(In task 7, seed `31710001` reaches `N_X = 1`, `N_O = 3` with 36/114 nonzero samples starting at `t = 6.08`; seed `31710098` reaches `N_X = 0`, `N_O = 1` with 17/114 nonzero samples starting at `t = 7.20`. Their mean maxima are `0.5` and `2.0`.)*
+| `S` | `d_i` (`L_x/d_i`, cells/`d_i`) | `r_full` | `r_49` | `r_69` | `r_89` | `max E_z(y_X)` | `max dΦ/dt` | `p5e5 (N_X, N_O)` | `N_X_act` | `|N_O - N_X| > 1` |
+|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|---:|
+| 8000 | `0.006` (`166.7`, `1.92`) | 0.01273 | 0.02195 | 0.02811 | 0.03612 | 0.04316 | 0.03980 | `(3, 2)` | 3 | 0 |
+| 8000 | `0.008` (`125.0`, `2.56`) | 0.01446 | 0.02506 | 0.03199 | 0.04081 | 0.04562 | 0.04232 | `(4, 3)` | 4 | 0 |
+| **16000** | `0.006` (`166.7`, `1.92`) | **0.01356** | 0.02430 | 0.02578 | **0.02842** | 0.03502 | 0.03231 | **`(4, 3)`** | 4 | 0 |
+| **16000** | `0.008` (`125.0`, `2.56`) | **0.01519** | 0.02755 | 0.02756 | **0.02348** | 0.03670 | 0.03450 | **`(4, 3)`** | 4 | 0 |
+| **32000** | `0.006` (`166.7`, `1.92`) | **0.01497** | 0.02724 | 0.02687 | **0.02111** | 0.03541 | 0.03436 | **`(5, 4)`** | 4 | 0 |
+| **32000** | `0.008` (`125.0`, `2.56`) | **0.01782** | 0.03149 | 0.03094 | **0.02653** | 0.04317 | 0.04055 | **`(5, 4)`** | 4 | 0 |
 
-## 5. Hall Enhancement Ratios and Exploratory Scaling Fits
+**One-factor-at-a-time trends strictly above `S_c ~ 10⁴` (`v_drive = 0.04, rus = 0.15, nu = 5e-4, eta_H = 1e-8`):**
+- **Varying `S` (`16k → 32k`):** `r_full` rises **`+10.4%`** at `d_i = 0.006` and **`+17.3%`** at `d_i = 0.008`; `r_49` rises **`+12.1%`** and **`+14.3%`**; persistence site count rises **`(4, 3) → (5, 4)`** (`N_X_act = 4`).
+- **Varying `d_i` (`0.006 → 0.008`, `L_x/d_i: 166.7 → 125.0`):** `r_full` rises **`+12.0%`** at `S = 16000` and **`+19.0%`** at `S = 32000`; `r_49` rises **`+13.4%`** and **`+15.6%`**.
+- **Late-time slope saturation below boundary drive:** In all four `S = 16k, 32k` runs at `eta_H = 1e-8`, `r_89 = 0.0211–0.0284` is **well below `v_drive B₀ = 0.04`** (and `≤ r_69` in 3/4 runs!).
 
-### Hall Enhancement at Fixed `S` (`d_i = 0.012` / `d_i = 0.004`)
+### 5.2 Stabilization Check (`η_H = 0, 10⁻⁸, 10⁻⁷` at `S = 16000, v_drive = 0.04, rus = 0.15`)
 
-| `S` | `r_full` ratio | `r_49` ratio | `r_69` ratio | `r_max` ratio | `Phi_end` ratio | `J_max` ratio | `d log(r_full) / d log(L_x/d_i)` |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1000 | 1.2135 | 1.2601 | 1.3054 | 1.3834 | 1.2016 | 1.0000 | -0.1762 |
-| 2000 | 1.2529 | 1.2751 | 1.2825 | 1.2119 | 1.2488 | 1.0714 | -0.2053 |
-| 4000 | 1.2871 | 1.2974 | 1.2536 | 1.2441 | 1.2837 | 1.1382 | -0.2298 |
-| 8000 | 1.7051 | 1.7369 | 1.6055 | 1.4935 | 1.6965 | 1.1133 | -0.4857 |
+- `S = 16000, d_i = 0.008, η_H = 0`: `ok = true, t = 9.00, r_full = 0.01395, r_89 = 0.03614, p5e5 = (6, 6), act = 5`.
+- `S = 16000, d_i = 0.012, η_H = 10⁻⁸`: **aborts** at `t = 6.99` (`ok = false`, `p5e5 = (6, 5)`).
+- `S = 16000, d_i = 0.006, η_H = 10⁻⁷`: `ok = true, t = 9.00, r_full = 0.01865, r_89 = 0.04900, p5e5 = (2, 1), act = 2`.
+- `S = 16000, d_i = 0.012, η_H = 10⁻⁷`: `ok = true, t = 9.00, r_full = 0.02228, r_89 = 0.05372, p5e5 = (3, 2), act = 3`.
 
-*(Two-point slopes vs. $L_x/d_i$ are descriptive only and should not be extrapolated as power laws.)*
+**Honest closure caveat:** While `η_H = 10⁻⁸` keeps `r_89 < v_drive B₀` and preserves multi-X-line fragmentation `(4,3)–(5,4)`, hyper-resistivity already supplies `69–74%` of `E_z(x_c, y_X)` at `t = 9` (`0.0241–0.0320` out of `0.0350–0.0432`). At `η_H = 10⁻⁷`, hyper-resistivity supplies `~89%` (`0.0470–0.0501`), stabilizes `d_i = 0.012`, suppresses plasmoids (`(4,3) → (2,1)` at `d_i = 0.006`), and lifts `r_89` above `v_drive B₀`.
 
-### Log–Log OLS Fits vs. `S` (4 Points Each)
+## 6. Grid Refinement (`d_i = 0.004`), Fixed-`Pm_eff` Ladder, and `v_drive` Checks
 
-| `d_i` | Metric | Exponent $a$ ($\sim S^a$) | $R^2$ |
-|---:|---|---:|---:|
-| 0.004 | `r_full` | +0.7240 | 0.7443 |
-| 0.004 | `r_49` | +0.8315 | 0.7472 |
-| 0.004 | `r_69` | +0.8862 | 0.7119 |
-| 0.004 | `J_max` | +0.5454 | 0.9049 |
-| 0.004 | `M_R_49` | -0.1287 | 0.9228 |
-| 0.012 | `r_full` | +0.8751 | 0.8568 |
-| 0.012 | `r_49` | +0.9729 | 0.8513 |
-| 0.012 | `r_69` | +0.9725 | 0.7960 |
-| 0.012 | `J_max` | +0.6005 | 0.9335 |
-| 0.012 | `M_R_49` | +0.1501 | 0.4520 |
+### 6.1 Grid Refinement Covering `d_i = 0.004` (`S = 8000, v_drive = 0.02, rus = 0.15, nu = 5×10⁻⁴, η_H = 0`)
 
-Notice the modest $R^2$ for flux-transfer rates vs. $S$ ($0.71$–$0.86$): the curves are noticeably curved (strong rise from $S=1000$ to $4000$, followed by a plateau at $d_i=0.004$ and continued growth at $d_i=0.012$), reflecting the transition out of the purely resistive Harris-sheet phase over a finite driven window.
+| Grid (`cells/d_i`) | `ok` | `r_full` | `r_49` | `r_69` | `r_89` | `max E_z(y_X)` | `max dΦ/dt` | Legacy `N_O` (audit) | `p5e5 (N_X, N_O)` | `N_X_act` |
+|---:|:---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|
+| `240×480` (`0.96`) | true | `0.00490` | `0.00802` | `0.01107` | `0.01441` | `0.01728` | `0.01483` | `2` (`9` broken) | **`(3, 2)`** | **3** |
+| `320×640` (`1.28`) | true | `0.00466` (`-5.0%`) | `0.00760` | `0.01048` | `0.01375` | `0.01679` | `0.01438` | `0` | **`(3, 2)`** | **3** |
+| `400×800` (`1.60`) | true | `0.00453` (`-2.7%`) | `0.00739` | `0.01019` | `0.01341` | `0.01659` | `0.01422` | `0` | **`(3, 2)`** | **3** |
 
-## 6. Open-Boundary Energy Budget Note
+Refining `d_i = 0.004` moves `r_full` monotonically **downward** by `−5.0%` then `−2.7%` (and `E_z(y_X)` by `−2.8%` then `−1.2%`), while legacy `N_O` jumps `2 → 0 → 0` and persistence `p5e5` stays **identically `(3, 2), N_X_act = 3`** on all three grids. Thus the Hall enhancement ratio (`d_i = 0.012 / 0.004`) is **not** artificially created by coarse `d_i = 0.004` resolution (if anything, finer grids slightly strengthen it).
 
-Every run reports negative `delta_E_B = E_B(0) - E_B(9)` (between `-0.085` and `-0.475`) and positive `drift_end = (E_tot(9) - E_tot(0)) / E_tot(0)` (between `+0.123` and `+0.453`). This is a direct consequence of continuous Poynting-flux injection `S_in` by the converging inflow boundary condition $v_{\mathrm{drive}} = 0.02$ at $x = \pm L_x/2$, which is not subtracted from the solver's `drift` diagnostic. For example, in task 0 seed `31710001`, `S_in` rises from `0` at `t = 0` to `0.0934` at `t = 9`, while `E_B` grows from `0.9501` to `1.0354`. Similarly, `P_B_peak` occurs at `t = 0.080` in all 16 runs during initial resistive diffusion of the Harris sheet before inflow ramps up (`M_R(0) = eta0 * J_max(0)`).
+### 6.2 `S` Scaling at Strictly Constant Effective `Pm_eff = (ν + d_rus) / η₀ = 5.05` (`320×640, d_i = 0.008, v_drive = 0.04, rus = 0.15, η_H = 10⁻⁸`)
 
-## 7. Numerical Dissipation Audit, Effective `Pm`, and Extended Checks (`S = 8000, 16000`; `d_i = 0.008, 0.012`; `Pm = 1`)
+With `c_f = 1.080123`, `d_rus = 2.53154×10⁻⁴` is fixed across `rus = 0.15`, so choosing `ν = 5.05046 η₀ − d_rus` holds `Pm_eff` exact:
 
-### 7.1 Upstream Numerical Dissipation & Effective Magnetic Prandtl Number (`solve.cpp` L447–494)
+| `S` | `ν` | `Pm_nom` | `Pm_eff` | `r_full` | `r_49` | `r_69` | `r_89` | `p5e5 (N_X, N_O)` | `N_X_act` |
+|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|
+| 4000 | `1.009e-3` | 4.04 | **5.05** | `0.00944` | `0.01598` | `0.02285` | `0.02941` | **`(2, 1)`** | 2 |
+| 8000 | `3.782e-4` | 3.03 | **5.05** | `0.01494` | `0.02593` | `0.03235` | `0.03946` | **`(4, 3)`** | 4 |
+| 16000 | `6.250e-5` | 1.00 | **5.05** | `0.01749` | `0.02781` | `0.03010` | `0.03462` | **`(5, 4)`** | 4 |
 
-In the upstream inflow (`ρ₀ = 1.0`, `B₀ = 1.0`, `β₀ = 0.2`, `γ = 5/3`, `c_f = √(7/6) = 1.080123`), `solve.cpp` adds explicit Rusanov diffusion `d_rus = rusanov · 0.5 · w_s · dx` to `(ρ, m_x, m_y, m_z, u)` and `d_bz = 0.25 · d_rus` to `B_z` (with no Rusanov term on `ψ`). Thus the effective momentum diffusivity is `ν_eff = ν + d_rus` and the effective upstream magnetic Prandtl number is `Pm_eff = (ν + d_rus) / η₀`:
+Both `r_full` (`+58.3%`, `+17.1%`) and `(N_X, N_O)` (`(2,1) → (4,3) → (5,4)`) increase monotonically with `S` even at strictly constant `Pm_eff = 5.05`.
 
-| `S` | `ν` | `rusanov` | `Pm_nom = ν/η₀` | `Pm_eff = (ν+d_rus)/η₀` | `d_rus / η₀` | `d_bz / η₀` |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1000 | `5.00e-4` | `0.15` | 0.50 | **0.75** | 0.25× | 0.06× |
-| 2000 | `5.00e-4` | `0.15` | 1.00 | **1.51** | 0.51× | 0.13× |
-| 4000 | `5.00e-4` | `0.15` | 2.00 | **3.01** | 1.01× | 0.25× |
-| 8000 | `5.00e-4` | `0.15` | 4.00 | **6.03** | 2.03× | 0.51× |
-| 8000 | `1.25e-4` | `0.15` | 1.00 | **3.03** | 2.03× | 0.51× |
-| 16000 | `5.00e-4` | `0.05` | 8.00 | **9.35** | 1.35× | 0.34× |
-| 16000 | `6.25e-5` | `0.15` | 1.00 | **5.05** | 4.05× | 1.01× |
+### 6.3 Boundary-Drive (`v_drive`) Comparison at Fixed `(S, d_i)` (`320×640, d_i = 0.008, rus = 0.15, ν = 5×10⁻⁴, η_H = 10⁻⁸`)
 
-### 7.2 Extended Runs (`320×640`, seed `31710001`, via `data/solve_mhd_ext.cpp.gz`)
+| `S` | `v_drive = 0.02` (`r_full, r_49, r_69, r_89, ezX`) | `v_drive = 0.04` (`r_full, r_49, r_69, r_89, ezX`) | Ratios (`0.04 / 0.02`) | `p5e5` |
+|---:|:---:|:---:|:---:|:---:|
+| 8000 | `(0.00695, 0.01118, 0.01493, 0.02089, 0.02395)` | `(0.01446, 0.02506, 0.03199, 0.04081, 0.04562)` | **`rf 2.079×, r_89 1.953×, ezX 1.905×`** (drive-limited) | `(4,3)` both |
+| **16000** | `(0.00998, 0.01697, 0.02023, 0.02384, 0.02844)` | `(0.01519, 0.02755, 0.02756, 0.02348, 0.03670)` | **`rf 1.522×, r_89 0.985×, ezX 1.290×`** (late slope decoupled!) | `(4,3)` both |
 
-Six targeted extension runs (`data/ext_*.json.gz`, verified in `verify.py`) test: (i) intermediate well-resolved `d_i = 0.008` (`2.56` cells/`d_i`), (ii) `Pm_nom = 1.0` at `S = 8000`, and (iii) the plasmoid-unstable regime `S = 16000 > S_c ~ 10^4`:
+Below `S_c` (`S = 8000`), doubling `v_drive` nearly doubles `r_89` (`1.95×`). Above `S_c` (`S = 16000`), `r_89` is **virtually independent of `v_drive` (`0.02384` vs. `0.02348`, `0.985×`)**, sitting at `0.59 × v_drive B₀` at `v_drive = 0.04`!
 
-| Run (`seed = 31710001`) | `d_i` (cells/`d_i`) | `Pm_nom` | `v_drive` | `rus` | `ok` | `t_last` | `r_full` | `r_49` | `M_R_pk` | `M_R_49` | `J_max` | `N_X, N_O` | `t_on` |
-|---|---:|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|:---:|---:|
-| `results_3.json.gz` (orig., `S=8k`) | `0.004` (`1.28`) | 4 | 0.02 | 0.15 | true | 9.00 | 0.004656 | 0.007601 | 0.04476 | 0.01419 | 119.5 | `0, 0` | none |
-| `ext_S8000_di008_Pm4_v02_r015` | `0.008` (`2.56`) | 4 | 0.02 | 0.15 | true | 9.00 | 0.005806 | 0.009564 | 0.05438 | 0.02055 | 123.9 | `1, 2` | 7.04 |
-| `results_7.json.gz` (orig., `S=8k`) | `0.012` (`3.84`) | 4 | 0.02 | 0.15 | true | 9.00 | 0.008137 | 0.013656 | 0.05841 | 0.02750 | 131.9 | `1, 3` | 6.08 |
-| `ext_S8000_di012_Pm1_v02_r015` | `0.012` (`3.84`) | **1** | 0.02 | 0.15 | true | 9.00 | **0.009299** | **0.015038** | **0.08176** | **0.03455** | 131.2 | `2, 2` | 5.60 |
-| `ext_S16000_di008_Pm8_v04_r015` | `0.008` (`2.56`) | 8 | 0.04 | 0.15 | true | 9.00 | **0.013952** | **0.023004** | **0.21635** | **0.08223** | 228.3 | **`1, 4`** | 3.28 |
-| `ext_S16000_di012_Pm8_v02_r005` | `0.012` (`3.84`) | 8 | 0.02 | 0.05 | **false** | 6.80 | 0.006948 | 0.013465 | 0.05550 | 0.03224 | 158.7 | **`6, 8`** | 4.16 |
-| `ext_S16000_di012_Pm1_v02_r015` | `0.012` (`3.84`) | **1** | 0.02 | 0.15 | **false** | 7.28 | 0.009615 | 0.015845 | **0.12769** | 0.05483 | 364.6 | **`3, 5`** | 2.80 |
-| `ext_S16000_di012_Pm1_v04_r005` | `0.012` (`3.84`) | **1** | 0.04 | 0.05 | **false** | 3.28 | 0.003118 | — | 0.01896 | — | 120.8 | `0, 2` | 3.12 |
+## 7. Recomputed Grid-Independent `N_X`, `N_O`, and Active X-Points (Correcting Legacy 7/8-Pair Claim)
 
-**Key findings from the extensions:**
-1. **Hall enhancement persists between well-resolved `d_i` values:** At `S = 8000, Pm_nom = 4, v = 0.02`, `r_full` increases monotonically from `d_i = 0.004` (`0.004656`) to `d_i = 0.008` (`0.005806`, `2.56` cells/`d_i`, `N_X = 1, N_O = 2`) to `d_i = 0.012` (`0.008137`, `3.84` cells/`d_i`), giving a **`1.4014×`** ratio purely between resolved runs (`d_i = 0.012 / 0.008`).
-2. **`Pm` sensitivity at `S = 8000, d_i = 0.012`:** Lowering `ν` from `5e-4` (`Pm_nom = 4, Pm_eff = 6.03`) to `1.25e-4` (`Pm_nom = 1, Pm_eff = 3.03`) raises `r_full` by **+14.3%** (`0.008137 → 0.009299`), `M_R_pk` by **+40.0%** (`0.05841 → 0.08176`), and `M_R_49` by **+25.6%** (`0.02750 → 0.03455`), while advancing onset from `t = 6.08` to `5.60` (`N_X = 2, N_O = 2`).
-3. **Multiple-plasmoid instability at `S = 16000` and explicit-Hall stability limit:** At `d_i = 0.008, v = 0.04, rus = 0.15`, the run completes cleanly (`ok = true, t = 9.00`) in a fast multi-plasmoid state (`N_X = 1, N_O = 4, M_R_pk = 0.21635, r_full = 0.013952`). All three `d_i = 0.012, S = 16000` runs enter an active multi-X-/O-line state (`N_O = 2..8`, up to `N_X = 6, N_O = 8` at `v = 0.02, rus = 0.05`) before aborting with a NaN/Inf check failure (`solve_mhd_ext.cpp:697`) due to unregularized explicit-Hall dispersive steepening at `η_H = 0`. Thus full-horizon (`t = 9.0`) `S = 16000–32000`, `Pm = 1`, `480×960` scaling requires electron hyper-resistivity (`η_H > 0`) and/or higher grid resolution (queued runs not yet complete).
+All six exact bit-identical reruns (`max_diff = 0.0`) eliminate **every** `N_O > N_X + 1` artifact:
 
-## 8. Limitations and Relation to the Open Problem
+| Archived Run (`seed = 31710001`) | Legacy `N_O > 0` | Legacy `N_O > N_X + 1` | Recomputed `p5e5 max(N_X, N_O)` | `N_X_act` | `|N_O - N_X| > 1` |
+|---|---:|---:|:---:|---:|---:|
+| `results_0.json.gz` (`S=1k, d_i=0.004`) | 0 | 0 | **`(2, 1)`** | 2 | **0** |
+| `results_1.json.gz` (`S=2k, d_i=0.004`) | 0 | 0 | **`(2, 1)`** | 2 | **0** |
+| `results_2.json.gz` (`S=4k, d_i=0.004`) | 0 | 0 | **`(2, 1)`** | 2 | **0** |
+| `results_3.json.gz` (`S=8k, d_i=0.004`) | 0 | 0 | **`(3, 2)`** | 3 | **0** |
+| `results_7.json.gz` (`S=8k, d_i=0.012`) | 36 | **20** | **`(4, 3)`** | 4 | **0** |
+| `ext_S16000_di008_Pm8_v04_r015.json.gz` | 73 | **50** | **`(6, 6)`** | 5 | **0** |
 
-1. **Dimensionality and physics closure:** 2.5D Hall-MHD omits 3D oblique plasmoid modes, flux-rope kinking, electron pressure-tensor anisotropy, and kinetic runaway/super-Dreicer transition (Stanier et al. 2019; Huang & Bhattacharjee 2024).
-2. **Resolution:** At `d_i = 0.004`, the grid spacing $\Delta x = 0.003125$ gives only `1.28` cells per $d_i$ (marginally resolved), whereas `d_i = 0.012` gives `3.84` cells per $d_i$. Grid-refinement studies are needed before interpreting the `S=8000` plateau at `d_i = 0.004` as purely physical.
-3. **Parameter coverage:** Only 2 values of $d_i$, 4 moderate values of $S \le 8000$, fixed viscosity $\nu = 5 \times 10^{-4}$, zero guide field, and a finite horizon $t_{\mathrm{end}} = 9.0$ were surveyed.
-4. **Active-site count:** With the fixed threshold `5e-5`, only task 7 (`S = 8000, d_i = 0.012`) yields nonzero `N_X`/`N_O`. Thus no active-site scaling law $N_{\mathrm{active}}(S, L/\ell_i)$ is claimed here.
-5. **Solver stdout label:** The archived solver source retains a legacy stdout print prefix `PC-7889` from the template solver it adapts, while the JSON output records `"pc": "PC-10633"` via the `FLUID_PC` selector. Two compute-facility names in source comments were sanitized in `data/solve.cpp.gz` with zero code or numerical changes.
+The earlier statement that `N_X = N_O = 0` in 7/8 original pairs is **withdrawn**: the `cos(2πy/L_y)` tearing seed creates smooth primary X/O-points from `t = 0`, and secondary islands form smoothly as `S` increases, all missed by the legacy `5e-5`-in-2-cells test. (Original tasks 4–6 at `d_i = 0.012, S = 1000–4000` were not rerun due to wall time and share the same legacy artifact.)
 
-## 8. References
+## 8. Limitations and References
 
-1. Ji, H., Daughton, W., Jara-Almonte, J., et al., *Magnetic reconnection in the era of exascale computing and multiscale experiments*, Nature Reviews Physics **4**, 263–282 (2022). https://doi.org/10.1038/s42254-021-00419-x
-2. Stanier, A., Daughton, W., Le, A., Li, X., and Bird, R., *Influence of 3D plasmoid dynamics on the transition from collisional to kinetic reconnection*, Physics of Plasmas **26**, 072121 (2019). https://arxiv.org/abs/1906.04867
-3. Huang, Y.-M., and Bhattacharjee, A., *Three-dimensional plasmoid-mediated reconnection and turbulence in Hall magnetohydrodynamics*, Physics of Plasmas (2024). https://arxiv.org/abs/2404.19285
+- 2.5D Hall-MHD only (no 3D oblique modes, kinetic closure, or super-Dreicer transition); zero guide field; finite horizon `t_end = 9.0`; single seed (`31710001`) for revision-2 extensions; `480×960` convergence runs remain queued/pending; `d_i = 0.004` refined to `1.60 cells/d_i` (`400×800`).
+- Legacy solver stdout prints `PC-7889` prefix while JSON records `"pc": "PC-10633"`.
+
+1. Ji, H., Daughton, W., Jara-Almonte, J., et al., *Nature Reviews Physics* **4**, 263–282 (2022). https://doi.org/10.1038/s42254-021-00419-x
+2. Stanier, A., Daughton, W., Le, A., Li, X., and Bird, R., *Physics of Plasmas* **26**, 072121 (2019). https://arxiv.org/abs/1906.04867
+3. Huang, Y.-M., and Bhattacharjee, A., *Physics of Plasmas* (2024). https://arxiv.org/abs/2404.19285
 4. Ji, H., Yamada, M., et al., *The FLARE Facility*, arXiv preprint (2026). https://arxiv.org/abs/2608.17332

@@ -1,40 +1,30 @@
-# PC-10633: Scaling of Flux Transfer in Hybrid Multiple-X-Line Reconnection (Partial Hall-MHD Survey)
+# PC-10633: Scaling of Flux Transfer in Hybrid Multiple-X-Line Reconnection (Partial Hall-MHD Survey, Revision 2)
 
 This repository archives a self-contained, verified **partial computational result** for Physics Commons problem **PC-010633** (*Scaling of flux transfer in hybrid multiple-X-line reconnection*).
 
-It reports a completed 2.5D compressible resistive + Hall-MHD factorial survey spanning four Lundquist numbers (`S = 1/eta0 ∈ {1000, 2000, 4000, 8000}`) and two ion inertial lengths (`d_i ∈ {0.004, 0.012}`, corresponding to `L_x/d_i ∈ {250, 83.33}` and `L_y/d_i ∈ {500, 166.67}`) with 2 random-phase seeds per pair (16 total runs, every run reaching the requested horizon `t_end = 9.0` with `converged_ok = true` and 114 diagnostic samples at `diag_dt = 0.08`).
+It combines the original 16-run 2.5D compressible resistive + Hall-MHD sweep (`S ∈ {1000, 2000, 4000, 8000}`, `d_i ∈ {0.004, 0.012}`, `v_drive = 0.02`, 2 seeds), 6 earlier extension runs (`ext_*.json.gz`), and **22 new revision-2 controlled, refinement, fixed-`Pm_eff`, and diagnostic runs** (`r2_*.json.gz`, `40` total manifest `.gz` artifacts, `21/22` completing `t_end = 9.0`).
 
-> **Scope note:** This is a **partial result**, not a resolution of the full open problem. It models 2.5D antiparallel (`B_g = 0`) Hall-MHD with fixed viscosity (`nu = 5e-4`) and driven inflow (`v_drive = 0.02`), without 3D oblique modes, electron kinetic physics, or super-Dreicer transition. It does **not** establish a universal asymptotic scaling law for the net flux transfer rate or active-site count over the hybrid regime.
+> **Scope note:** Partial 2.5D antiparallel (`B_g = 0`) Hall-MHD result; does **not** resolve 3D oblique modes, kinetic/pressure-tensor physics, or a universal asymptotic scaling law.
 
-## Key Findings
+## Key Verified Findings (Revision 2)
 
-1. **Global flux transfer rate increases with Hall dispersion at every `S`:** Comparing `d_i = 0.012` (`L_x/d_i = 83.33`) to `d_i = 0.004` (`L_x/d_i = 250`) at fixed `S`, the seed-averaged global rate `r_full = (Phi_rec(9) - Phi_rec(0)) / 9` is enhanced by a factor that grows monotonically with `S`: `1.2135` (`S=1000`), `1.2529` (`S=2000`), `1.2871` (`S=4000`), and `1.7051` (`S=8000`).
-2. **High-`S` plateau at weak Hall length vs. continued growth at stronger Hall length:** At `d_i = 0.004` (1.28 grid cells per `d_i`), `r_full` rises from `0.000975` (`S=1000`) to `0.004751` (`S=4000`) and plateaus at `0.004678` (`S=8000`). At `d_i = 0.012` (3.84 grid cells per `d_i`), `r_full` increases monotonically through `S=8000` (`0.001183 -> 0.004349 -> 0.006115 -> 0.007977`).
-3. **Peak electric field is not equal to global flux transfer rate:** `r_full / M_R_peak` ranges from `0.0243` to `0.2236` across all 8 parameter pairs (and the late-time mean ratio `r_49 / M_R_49` over `t ∈ [4, 9]` ranges from `0.0718` to `0.6129`). At `t = 0`, `M_R = eta0 * J_max` reflects initial resistive diffusion of the Harris sheet before inflow ramps up.
-4. **Thresholded active-site counts remain sparse in original `S ≤ 8000` runs:** Under the solver's centerline extrema threshold `0.002 B_0 w_0 = 5e-5` on `psi(x=0, y)`, `N_X = N_O = 0` in all 7 lower-`(S, d_i)` pairs (tasks 0–6). Supra-threshold secondary extrema appear only at `S = 8000, d_i = 0.012` (task 7: seed `31710001` reaches `N_X = 1`, `N_O = 3`; seed `31710098` reaches `N_X = 0`, `N_O = 1`).
-5. **Extended `S = 8000, 16000`, resolved `d_i = 0.008`, `Pm = 1`, and numerical-dissipation audit (`ext_*.json.gz`, `solve_mhd_ext.cpp.gz`):**
-   - Reported exact upstream `d_rus`, `d_bz`, and effective `Pm_eff = (ν + d_rus) / η₀` (`0.75–6.03` across original runs).
-   - At `S = 8000, v = 0.02, seed = 31710001`, `r_full` grows monotonically across resolved Hall lengths (`d_i = 0.008` [`2.56` cells]: `0.005806`, `N_X=1, N_O=2`; `d_i = 0.012` [`3.84` cells]: `0.008137`, ratio **`1.4014×`**), and lowering `ν` to `Pm_nom = 1` (`Pm_eff = 3.03`) raises `r_full` to `0.009299` (**+14.3%**) and `M_R_pk` to `0.08176` (**+40.0%**, `N_X=2, N_O=2`).
-   - At `S = 16000 > S_c ~ 10^4`, `d_i = 0.008, v = 0.04, rus = 0.15` completes cleanly (`ok=true, t=9.00, N_X=1, N_O=4, M_R_pk=0.21635, r_full=0.013952`). All three `d_i = 0.012, S = 16000` runs form multiple islands (up to `N_X=6, N_O=8`) before explicit-Hall NaN/Inf abort (`η_H = 0`) at `t = 3.34–7.30`. Higher-resolution `480×960` and full-horizon `S = 16k–32k, Pm = 1` runs remain queued/incomplete.
+1. **Controlled `S > S_c ~ 10⁴` factorial varying `S` and `L/d_i` one at a time** (`v_drive = 0.04, rus = 0.15, nu = 5×10⁻⁴, η_H = 10⁻⁸`, `320×640`, all `ok = true, t = 9.0`, `r_89 = 0.021–0.028 < v_drive B₀ = 0.04`):
+   - **Varying `S` (`16k → 32k`):** `r_full` rises `0.01356 → 0.01497` (**+10.4%**) at `d_i = 0.006` and `0.01519 → 0.01782` (**+17.3%**) at `d_i = 0.008`, with persistence `(N_X, N_O): (4, 3) → (5, 4)` (`N_X_act = 4`).
+   - **Varying `d_i` (`0.006 → 0.008`, `L_x/d_i: 166.7 → 125.0`):** `r_full` rises **+12.0%** at `S = 16000` and **+19.0%** at `S = 32000`.
+   - Stronger `η_H = 10⁻⁷` stabilizes `S = 16000, d_i = 0.012` through `t = 9.0` (`ok = true, r_full = 0.02228, p5e5 = (3, 2)`), though hyper-resistivity contributes `~89%` of X-point `E_z`, suppresses plasmoids at `d_i = 0.006`, and pushes `r_89` above `v_drive B₀`. (At `η_H = 10⁻⁸`, `S = 16000, d_i = 0.012` aborts at `t = 6.99`.)
+2. **Grid refinement (`d_i = 0.004`), constant `Pm_eff = 5.05`, and `v_drive` saturation checks:**
+   - **`d_i = 0.004` grid refinement (`S = 8000, v_drive = 0.02`):** `240×480` (`0.00490`) → `320×640` (`0.00466`, `−5.0%`) → `400×800` (`0.00453`, `−2.7%`), with grid-invariant `p5e5 = (3, 2), N_X_act = 3` on all three grids.
+   - **Exact constant `Pm_eff = 5.05` (`d_i = 0.008, v_drive = 0.04, rus = 0.15, η_H = 10⁻⁸`):** `S = 4000` (`0.00944`, `(2,1)`) < `S = 8000` (`0.01494`, `(4,3)`) < `S = 16000` (`0.01749`, `(5,4)`).
+   - **`v_drive` (`0.02 → 0.04`) at `d_i = 0.008, η_H = 10⁻⁸`:** drive-limited at `S = 8000` (`r_full 2.079×, r_89 1.953×`), whereas **above `S_c` at `S = 16000`**, `r_89` decouples (`0.02384` vs. `0.02348`, **`0.985×`**, `0.59 × v_drive B₀`) and `r_full` scales sublinearly (`1.522×`).
+3. **Grid-independent `(N_X, N_O)` and active X-point counts (`solve_mhd_diag.cpp.gz`):** 1D adjacent-pair persistence cancellation guarantees `|N_O - N_X| ≤ 1` on **100% of samples (`0` violations across all 22 runs)**, eliminating `50/73` broken samples in `S = 16000, η_H = 0` (`p5e5 = (6, 6), N_X_act = 5`) and `20/36` in original task 7 (`(4, 3), N_X_act = 4`). Earlier statements that `N_X = N_O = 0` in 7/8 original pairs are **withdrawn** (recomputed tasks 0–3 all contain `(2, 1)`–`(3, 2)` smooth active X/O-points).
 
-## Repository Contents
-
-- `proof.md` — Model formulation, definitions, complete quantitative tables, scaling fits, and explicit limitations.
-- `log.md` — Provenance and verification summary.
-- `candidate.json` — Machine-readable summary of parameters, claims, and scope limitations.
-- `data/` — Lossless deterministic gzip archives (`problem.json.gz`, `results_0.json.gz`–`results_7.json.gz`, comment-sanitized `solve.cpp.gz`) and `manifest.json` with SHA-256 hashes.
-- `verify.py` / `verify.sh` — Pure Python 3 standard-library verifier (zero external dependencies) that validates checksums, completeness, finiteness, and recomputes all reported metrics and fits.
-- `check_output.txt` — Captured deterministic output of `./verify.sh`.
-
-## Verification
-
-Run the standalone verifier (requires only Python 3 standard library):
+## Reproducible Verification
 
 ```bash
 ./verify.sh
 ```
 
-`verify.py` checks every compressed and uncompressed SHA-256 digest in `data/manifest.json`, confirms all 8 shards × 2 seeds × 114 samples reach `t_end = 9.0` with `converged_ok = true`, and recomputes every reported table entry, Hall enhancement ratio, power-law fit, and diagnostic flag.
+Pure Python 3 stdlib (zero external dependencies). Verifies SHA-256 digests for all **40** `.gz` files in `data/`, confirms bit-identicality (`max_diff = 0.0`) of 6 exact reruns against archived series, checks `|N_O - N_X| ≤ 1` on every sample of all 22 revision-2 runs, and verifies all scaling, refinement, fixed-`Pm_eff`, and `v_drive` invariants. Expected stdout is in [check_output.txt](check_output.txt).
 
 ## References
 
